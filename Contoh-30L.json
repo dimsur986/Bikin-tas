@@ -1,0 +1,286 @@
+{
+  "schema": 2,
+  "edges": {
+    "P03L": [
+      null,
+      null,
+      1.5,
+      null
+    ],
+    "P03R": [
+      null,
+      null,
+      1.5,
+      null
+    ],
+    "P01": [
+      null,
+      null,
+      1.5,
+      null
+    ],
+    "P02": [
+      null,
+      null,
+      1.5,
+      null
+    ],
+    "P04": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ]
+  },
+  "armBag": "both",
+  "beltBag": "both",
+  "armW": 4.5,
+  "armH": 11,
+  "armY": 4,
+  "beltW": 16,
+  "beltH": 7,
+  "hydro": true,
+  "hydroW": 18,
+  "hydroH": 32,
+  "hydroY": 3,
+  "stash": true,
+  "stashW": 14,
+  "stashH": 11,
+  "stashY": 23,
+  "stitch": 3,
+  "fillPct": 90,
+  "loadArm": 12,
+  "testMass": 0,
+  "testH": 0,
+  "testW": 0,
+  "testLitres": 0,
+  "testScale": 0,
+  "cinch": false,
+  "cinch2": false,
+  "cinchSide": "both",
+  "cinchY": 75,
+  "cinchY2": 51,
+  "poles": false,
+  "poleSide": "left",
+  "poleLow": 42,
+  "poleHigh": 87,
+  "grip": false,
+  "gripSpan": 10,
+  "goal": 500,
+  "id": "my04yu0m-3797gq",
+  "name": "Uji 30 L · V4",
+  "model": "custom",
+  "mode": "target",
+  "volumeMode": "main",
+  "target": 30,
+  "w": 30,
+  "dt": 19,
+  "db": 17,
+  "h": 53,
+  "collar": 17,
+  "rolls": 3,
+  "rollPitch": 4,
+  "sa": 1,
+  "hem": 2,
+  "shortFit": true,
+  "torso": 44,
+  "height": 168,
+  "weight": 58,
+  "shoulder": 39,
+  "chest": 90,
+  "waist": 80,
+  "load": 6,
+  "hipAnchor": 4,
+  "splay": 7,
+  "strap": "s",
+  "strapW": 7.5,
+  "strapL": 44,
+  "sternum": 38,
+  "hip": "padded",
+  "hipW": 11,
+  "hipL": 25,
+  "frame": "none",
+  "frameLength": 40,
+  "frameWidth": 3,
+  "arcSag": 5,
+  "arcInset": 3,
+  "arcDiameter": 8,
+  "arcClear": 1.5,
+  "arcRise": 4,
+  "arcMeshMargin": 2,
+  "arcDeflect": 1,
+  "front": "mesh",
+  "frontH": 30,
+  "frontDepth": 3,
+  "side": true,
+  "sideH": 19,
+  "sideDepth": 5,
+  "sideExtra": 5,
+  "bottom": false,
+  "bottomDepth": 3,
+  "shock": true,
+  "graphic": true,
+  "lifter": false,
+  "bottles": true,
+  "color": "#7861a4",
+  "baseColor": "#40535b",
+  "pocketColor": "#293b39",
+  "strapColor": "#394a46",
+  "gap": 1.5,
+  "reserve": 10,
+  "qty": 1,
+  "labor": 0,
+  "overhead": 0,
+  "expert": false,
+  "notes": "",
+  "done": [],
+  "checklistStale": false,
+  "materials": {
+    "body": {
+      "name": "Laminat / DCF",
+      "gsm": 100,
+      "thickness": 0,
+      "width": 150,
+      "price": 0,
+      "rotate": false
+    },
+    "base": {
+      "name": "Gridstop",
+      "gsm": 160,
+      "thickness": 0,
+      "width": 145,
+      "price": 0,
+      "rotate": false
+    },
+    "mesh": {
+      "name": "Stretch mesh",
+      "gsm": 160,
+      "thickness": 0,
+      "width": 145,
+      "price": 0,
+      "rotate": false
+    },
+    "strap": {
+      "name": "Nylon ripstop",
+      "gsm": 115,
+      "thickness": 0,
+      "width": 145,
+      "price": 0,
+      "rotate": false
+    },
+    "lining": {
+      "name": "Spacer mesh",
+      "gsm": 230,
+      "thickness": 0,
+      "width": 140,
+      "price": 0,
+      "rotate": false
+    },
+    "foam": {
+      "name": "EVA",
+      "gsm": 280,
+      "thickness": 0,
+      "width": 100,
+      "price": 0,
+      "rotate": false
+    },
+    "reinforce": {
+      "name": "Nylon kuat",
+      "gsm": 220,
+      "thickness": 0,
+      "width": 145,
+      "price": 0,
+      "rotate": false
+    },
+    "arcMesh": {
+      "name": "Mesh struktural rendah mulur",
+      "gsm": 190,
+      "thickness": 0,
+      "width": 145,
+      "price": 0,
+      "rotate": false
+    }
+  },
+  "hardware": {
+    "web25": {
+      "mass": 18,
+      "price": 0
+    },
+    "web15": {
+      "mass": 10,
+      "price": 0
+    },
+    "buckle25": {
+      "mass": 12,
+      "price": 0
+    },
+    "ladder": {
+      "mass": 7,
+      "price": 0
+    },
+    "buckle15": {
+      "mass": 6,
+      "price": 0
+    },
+    "elastic": {
+      "mass": 8,
+      "price": 0
+    },
+    "shock": {
+      "mass": 7,
+      "price": 0
+    },
+    "lock": {
+      "mass": 3,
+      "price": 0
+    },
+    "thread": {
+      "mass": 12,
+      "price": 0
+    },
+    "tape": {
+      "mass": 8,
+      "price": 0
+    },
+    "frame": {
+      "mass": 100,
+      "price": 0
+    },
+    "stiff": {
+      "mass": 12,
+      "price": 0
+    },
+    "arcRail": {
+      "mass": 55,
+      "price": 0
+    },
+    "arcBar": {
+      "mass": 45,
+      "price": 0
+    },
+    "arcJoint": {
+      "mass": 8,
+      "price": 0
+    },
+    "arcEnd": {
+      "mass": 3,
+      "price": 0
+    },
+    "arcMount": {
+      "mass": 12,
+      "price": 0
+    },
+    "arcAdjust": {
+      "mass": 5,
+      "price": 0
+    },
+    "arcWeb": {
+      "mass": 22,
+      "price": 0
+    },
+    "arcBelt": {
+      "mass": 25,
+      "price": 0
+    }
+  }
+}

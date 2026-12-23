@@ -1,0 +1,15 @@
+PACK STUDIO 4.0   /   Uji ransel 30 L
+
+1. Ekstrak ZIP. Buka Pack-Studio-V4.0.html di Chrome atau Edge. Aplikasi inti dan pustaka 3D sudah ada di berkas HTML. Ilustrasi AI bersifat opsional dan memerlukan internet serta kunci layanan. Tanpa WebGL, pratinjau memakai gambar skematis SVG.
+
+2. Buka menu proyek ☰ dan pilih Impor JSON lalu pilih Contoh-30L.json. File ini dapat diimpor sebagai proyek baru. Untuk memindahkan proyek V3.3 di perangkat lain atau dari file lokal lain, ekspor JSON melalui Produksi pada V3.3 lalu impor ke V4.0. Simpan salinan JSON setelah mengedit karena penyimpanan browser dapat terhapus.
+
+3. Contoh menggunakan torso 44 cm, panel belakang selebar 30 cm, kedalaman atas 19 cm dan bawah 17 cm. Target 30 L berlaku untuk ruang utama dengan tiga gulungan. Enam potongan tambahan meliputi dua saku bahu, dua saku sabuk, satu selongsong air dan satu saku dokumen. Di Studio pilih Saku ekstra lalu Bagian dalam. Pada model 3D, putar ke depan dan belakang untuk melihat kedua sisi.
+
+4. Di Pola pilih P01 sampai P04. Titik jingga mengatur kampuh tanpa menggeser garis jahit. Pada contoh, tepi sambungan alas memakai 15 mm dan kampuh dasar 10 mm. Ukur luas kain dan periksa kembali posisi penguat setelah mengganti ukuran. Periksa lipatan saku samping dengan sampel kain karena lipatan dan elastis memengaruhi bentuk jadi.
+
+5. Di Bahan masukkan data kain dan aksesori dari pemasok. Ketebalan tali merupakan jumlah tiga lapis sebelum ditekan. Angka berat dan HPP merupakan perkiraan. Pada impor DXF pilih mm, lalu ukur satu garis referensi yang ukurannya diketahui. Hanya CUT yang ditujukan untuk pemotongan. Periksa SEW, MARK dan LABEL secara terpisah.
+
+6. Uji fisik. Cetak satu lembar PDF 1:1 pada ukuran aktual 100%. Ukur garis 50 mm. Koreksi skala printer sebelum memotong jika panjangnya meleset. Buat prototipe dengan bahan uji. Ukur tinggi badan tanpa collar, lebar panel dari jahitan ke jahitan, berat kosong dan volume utama setelah tiga gulungan. Gunakan isian kering dengan volume terukur. Catat hasil di Produksi > Uji prototipe atau Uji-30L.csv. Kolom selisih berarti aktual dikurangi target. Jika mengubah desain, ekspor lembar uji baru dari aplikasi.
+
+7. Tampilan isi memakai pendekatan perubahan bentuk permukaan. Perhitungan momen statis mengasumsikan jarak horizontal dari pusat massa isi ke punggung. Keduanya tidak menetapkan batas beban. Periksa kecocokan, kelonggaran kepala, sambungan dan rangka pada prototipe fisik sebelum digunakan.
