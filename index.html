@@ -1963,6 +1963,7 @@ function defaults() {
     sa: 1,
     hem: 2,
     shortFit: true,
+    experiment: false,
     torso: 44,
     height: 168,
     weight: 58,
@@ -2771,7 +2772,31 @@ function depthInterval(s, w) {
   const hi = Math.max(lo, Math.min(cap.base, cap.top - gap));
   return { gap, lo, hi };
 }
+// Mode eksperimen: mulai dari hasil profil, lalu lewati batas hanya bila target belum tercapai.
+// Urutan perubahan: tinggi, kedalaman (kemiringan tetap), kemudian lebar.
 function sizePack(s, limits) {
+  const base = sizePackProfile(s, limits);
+  if (!s.experiment || s.mode === 'manual') return base;
+  let { w, h, dt, db } = base;
+  const goal = s.target,
+    cap = (w, dt, db, h) => volumes(s, w, dt, db, h).achieved,
+    dLo = Math.max(NUM.dt[0] - dt, NUM.db[0] - db),
+    dHi = Math.min(NUM.dt[1] - dt, NUM.db[1] - db),
+    capacityRange = [
+      cap(NUM.w[0], dt + dLo, db + dLo, limits.minH),
+      cap(NUM.w[1], dt + dHi, db + dHi, NUM.h[1])
+    ];
+  if (Math.abs(cap(w, dt, db, h) - goal) > FIT.volumeTolerance) {
+    const up = goal > cap(w, dt, db, h);
+    h = seek(up ? h : limits.minH, up ? NUM.h[1] : h, goal, (v) => cap(w, dt, db, v));
+    const x = seek(up ? 0 : Math.min(0, dLo), up ? Math.max(0, dHi) : 0, goal, (v) => cap(w, dt + v, db + v, h));
+    dt += x;
+    db += x;
+    w = seek(up ? w : NUM.w[0], up ? NUM.w[1] : w, goal, (v) => cap(v, dt, db, h));
+  }
+  return { w, h, dt, db, capacityRange };
+}
+function sizePackProfile(s, limits) {
   const { minH, maxH, preferredH, minW, maxW, aspect } = limits;
   if (s.mode === 'manual') return { w: s.w, h: s.h, dt: s.dt, db: s.db, capacityRange: null };
   const target = s.target;
@@ -2982,6 +3007,8 @@ function fitQC(s, d, warnings) {
     warn(
       'Tanpa rangka struktural, utamakan sabuk webbing untuk stabilisasi. Sabuk busa saja tidak menjamin transfer beban.'
     );
+  if (s.mode === 'target' && s.experiment)
+    warn('Mode eksperimen aktif: batas profil tubuh tidak membatasi target liter. Uji sampel sebelum produksi.');
   if (d.closureValid && s.mode === 'target' && Math.abs(d.achieved - s.target) > FIT.volumeTolerance)
     warn(
       'Target ' +
@@ -4435,10 +4462,14 @@ function sizingForm(home = false) {
             .join('') +
           '</div>'
         : '') +
-      check('shortFit', 'Sesuaikan penampang dengan torso dan lebar bahu');
+      check('shortFit', 'Sesuaikan penampang dengan torso dan lebar bahu') +
+      check('experiment', 'Mode eksperimen: target liter boleh melewati batas profil tubuh') +
+      (s.experiment
+        ? '<div class="notice warn">Mode eksperimen aktif. Ukuran bisa di luar panduan tubuh; periksa peringatan dan buat sampel sebelum memotong kain.</div>'
+        : '');
   } else form += nfield('h', 'Tinggi badan tas tanpa collar (cm)', 0.1);
   form += nfield('w', auto ? 'Lebar pilihan (cm)' : 'Lebar (cm)', 0.1) + profileControls(s, D);
-  if (s.mode === 'target' && !auto)
+  if (s.mode === 'target' && !auto && !s.experiment)
     form += '<p class="small">Penampang dikunci. Tinggi tetap mengikuti ruang jahit dan batas profil.</p>';
   form += nfield(
     'rollPitch',
@@ -6717,32 +6748,64 @@ function suggestedWidth(s) {
   const l = fitLimits(s);
   return clamp(Math.round(s.shoulder * 0.65 * 2) / 2, l.minW, l.maxW);
 }
+// Hitung hasil saran tanpa mengubah desain; dipakai untuk pratinjau dan tombol.
+function widthPlan(s, d) {
+  const w = suggestedWidth(s),
+    l = fitLimits(s),
+    cap = depthLimits(s, w),
+    goal = d.achieved,
+    rect = Math.abs(d.dt - d.db) < 1e-6,
+    topCap = rect ? Math.min(cap.top, cap.base) : cap.top;
+  const dt0 = Math.max(NUM.dt[0], Math.min(d.dt, topCap)),
+    db0 = Math.max(NUM.db[0], Math.min(d.db, rect ? topCap : cap.base));
+  const hMin = Math.min(l.maxH, Math.max(l.minH, w * l.aspect));
+  const liters_ = (dt, db, h) => volumes(s, w, dt, db, h).achieved;
+  const h = clamp(Math.ceil(seek(hMin, l.maxH, goal, (v) => liters_(dt0, db0, v)) * 10 - 0.5) / 10, hMin, l.maxH);
+  // Jika tinggi mentok, geser kedua kedalaman bersama (kemiringan tetap) dalam batas panduan.
+  let shift = 0;
+  if (Math.abs(liters_(dt0, db0, h) - goal) > 0.2) {
+    const lo = Math.min(0, Math.max(NUM.dt[0] - dt0, NUM.db[0] - db0)),
+      hi = Math.max(0, Math.min(topCap - dt0, (rect ? topCap : cap.base) - db0));
+    shift = seek(lo, hi, goal, (x) => liters_(dt0 + x, db0 + x, h));
+  }
+  const down = (v) => Math.floor(v * 100 + 1e-6) / 100,
+    dt = shift || dt0 !== d.dt ? down(dt0 + shift) : d.dt,
+    db = shift || db0 !== d.db ? down(db0 + shift) : d.db;
+  return { w, h, dt, db, liters: liters_(dt, db, h), goal };
+}
 function widthAdvice(s, d) {
-  const tip = suggestedWidth(s),
-    same = Math.abs(tip - d.w) < 0.25;
+  const p = widthPlan(s, d),
+    l = fitLimits(s),
+    same = Math.abs(p.w - d.w) < 0.25,
+    blocked = s.side && l.widthBudget < l.widthLow - FIT.eps;
+  const depth = (a, b) => (Math.abs(a - b) < 0.05 ? cm(a) : fmt(a, 1) + '/' + cm(b));
+  const preview = same
+    ? ''
+    : '<br>Perkiraan hasil: tinggi ' + cm(p.h) + ', kedalaman ' + depth(p.dt, p.db) + ', volume ' + liters(p.liters) + ' (sekarang ' + liters(p.goal) + ').';
+  const pocket = blocked
+    ? '<br>Saku samping membatasi lebar di bawah acuan ' + cm(l.widthLow) + '. Untuk mencapainya, coba kedalaman saku samping paling besar ' + cm(Math.floor((s.shoulder - l.widthLow) * 5) / 10) + '.'
+    : '';
   return (
-    '<div class="notice"><strong>Lebar tas</strong><br>Sekarang ' + cm(d.w) + '. Saran untuk bahu ' + cm(s.shoulder) + ': ' + cm(tip) + '.' +
-    '<br><small>Tinggi disesuaikan agar volume sedekat mungkin dengan sekarang. Ukuran beralih ke manual.</small></div>' +
+    '<div class="notice' + (blocked ? ' warn' : '') + '"><strong>Lebar tas</strong><br>Sekarang ' + cm(d.w) + '. Saran untuk bahu ' + cm(s.shoulder) + ': ' + cm(p.w) + '.' +
+    preview + pocket +
+    '<br><small>Hanya saran. Setelah dipakai, dimensi tetap bisa diubah bebas, kapasitas bisa dicoba lewat mode target liter (aktifkan Mode eksperimen untuk melewati batas profil), dan Urungkan mengembalikan ukuran lama.</small></div>' +
     '<button type="button" class="btn wide" data-width' + (same ? ' disabled' : '') + '>' +
-    (same ? 'Lebar sudah sesuai saran' : 'Gunakan saran lebar tas ' + cm(tip)) +
+    (same ? (blocked ? 'Lebar maksimum untuk saku saat ini' : 'Lebar sudah sesuai saran') : 'Gunakan saran lebar tas ' + cm(p.w)) +
     '</button>'
   );
 }
 function applyWidth() {
-  const w = suggestedWidth(state),
-    { dt, db } = D,
-    goal = D.achieved,
-    l = fitLimits(state),
-    litersAt = (h) => volumes(state, w, dt, db, h).achieved,
-    h = clamp(Math.round(seek(l.minH, l.maxH, goal, litersAt) * 10) / 10, ...NUM.h);
+  const p = widthPlan(state, D),
+    { w, h, dt, db, goal } = p;
   pushUndo();
-  Object.assign(state, { mode: 'manual', w, dt, db, h });
+  // Target ikut volume baru agar kembali ke mode target liter tidak membuat ukuran melompat.
+  Object.assign(state, { mode: 'manual', w, dt, db, h, target: clamp(Math.round(p.liters * 10) / 10, ...NUM.target) });
+  state.flatBack = Math.abs(dt - db) < 1e-6 ? false : state.flatBack;
   changed(true);
-  const diff = D.achieved - goal;
   toast(
-    Math.abs(diff) > 0.2
-      ? 'Lebar diperbarui. Volume berubah menjadi ' + liters(D.achieved) + ' karena batas tinggi.'
-      : 'Lebar dan tinggi diperbarui. Cetak ulang pola.'
+    Math.abs(D.achieved - goal) > 0.2
+      ? 'Saran diterapkan. Volume menjadi ' + liters(D.achieved) + '; dimensi tetap bisa Anda ubah.'
+      : 'Saran diterapkan. Cetak ulang pola.'
   );
 }
 function wearAdvice(s, d) {
