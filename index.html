@@ -1960,6 +1960,7 @@ function defaults() {
     h: 53,
     collar: 13,
     collarFill: 0.5,
+    pocketFactor: FIT.pocketFactor,
     rolls: 3,
     rollPitch: 3.5,
     sa: 1,
@@ -2003,6 +2004,8 @@ function defaults() {
     bottom: false,
     bottomDepth: 3,
     shock: true,
+    bottle15: false,
+    sideCord: false,
     graphic: true,
     lifter: false,
     bottles: true,
@@ -2072,6 +2075,7 @@ const NUM = {
   rolls: [0, 5],
   rollPitch: [2.5, 6],
   collarFill: [0.3, 1],
+  pocketFactor: [0.2, 1],
   sa: [0.5, 2],
   hem: [1, 4],
   rollHem: [1, 4],
@@ -2719,8 +2723,8 @@ function volumes(s, w, dt, db, h) {
   const fh = Math.min(s.frontH, h - 2),
     sh = Math.min(s.sideH, h - 2);
   const sideTopW = db + ((dt - db) * sh) / h;
-  const front = s.front === 'none' ? 0 : (w * fh * s.frontDepth * FIT.pocketFactor) / 1000;
-  const side = s.side ? (((2 * (db + sideTopW)) / 2) * sh * s.sideDepth * FIT.pocketFactor) / 1000 : 0;
+  const front = s.front === 'none' ? 0 : (w * fh * s.frontDepth * s.pocketFactor) / 1000;
+  const side = s.side ? (((2 * (db + sideTopW)) / 2) * sh * s.sideDepth * s.pocketFactor) / 1000 : 0;
   const bottom = s.bottom ? (w * db * s.bottomDepth * 0.5) / 1000 : 0;
   const externalPocketVolume = front + side + bottom;
   const pv = { front, side, bottom, estimated: true };
@@ -2813,6 +2817,25 @@ function sizePack(s, limits) {
     return volumes(s, p.w, p.dt, p.db, p.h).achieved;
   };
   let result = shape(seek(0.02, 40, s.target, capacity));
+  // Saku samping ikut menambah lebar terisi. Lebar saran dikurangi, lalu tinggi dan
+  // kedalaman diperbesar bersama agar volume tetap.
+  if (s.shortFit && s.side && !s.bottle15) {
+    const strapRoom = s.splay + s.strapW * 0.68 + 4;
+    const room = Math.max(s.shoulder - 2 * s.sideDepth, strapRoom);
+    if (result.w > room) {
+      const from = result,
+        narrow = (m) => {
+          const d = ((from.dt + from.db) / 2) * m;
+          return { w: room, h: from.h * m, dt: d + gap / 2, db: d - gap / 2 };
+        };
+      result = narrow(
+        seek(0.3, 20, s.target, (m) => {
+          const q = narrow(m);
+          return volumes(s, q.w, q.dt, q.db, q.h).achieved;
+        })
+      );
+    }
+  }
   // Pangkal tali perlu ruang jahit: pakai tinggi minimum, volume tetap sesuai target.
   if (result.h < limits.minH) result = keepVolume(s, result, limits.minH, s.target);
   return { ...result, capacityRange: null };
@@ -4105,7 +4128,7 @@ function formulaSheet(s, d) {
     w = f(d.w),
     h = f(d.h),
     c = f(s.collar),
-    factor = f(FIT.pocketFactor);
+    factor = f(s.pocketFactor);
   const lineItem = (title, expression, result, highlight = false) =>
     '<div class="calc-line' +
     (highlight ? ' highlight' : '') +
@@ -4384,6 +4407,52 @@ function fitAdvice(s) {
     '.<br><small>Hanya saran, bukan batas. Ubah lewat mode Eksperimen bila perlu.</small></div>'
   );
 }
+function testGuide() {
+  return (
+    '<div class="notice warn"><strong>Uji sampel sebelum dipakai</strong><br>' +
+    '1. Ukur isi sampel, lalu masukkan hasilnya di Koreksi ukuran.<br>' +
+    '2. Isi dengan beban pakai, gantung, lalu periksa jahitan tali dan alas.<br>' +
+    '3. Pakai berjalan dengan beban ringan dulu, naikkan bertahap. Berhenti bila sakit atau kebas.<br>' +
+    '<small>Volume, kenyamanan, dan kekuatan belum terbukti dari hitungan app saja.</small></div>'
+  );
+}
+// Muncul bila saku samping membuat lebar tertahan bahu. Pengguna yang memilih.
+function sideOptions(s) {
+  if (s.mode !== 'target' || !s.shortFit || !s.side) return '';
+  const limits = fitLimits(s),
+    now = sizePack(s, limits),
+    free = sizePack({ ...s, side: false }, limits);
+  if (now.w >= free.w - 0.5) return '';
+  const row = (title, depth) => {
+    const alt = depth === null ? s : { ...s, side: depth > 0, sideDepth: depth || s.sideDepth },
+      p = sizePack(alt, fitLimits(alt)),
+      wide = p.w + (alt.side ? 2 * alt.sideDepth : 0);
+    return (
+      '<p><strong>' + title + '</strong><br>' + cm(p.w) + ' × ' + cm(p.h) + ' × ' + cm((p.dt + p.db) / 2) +
+      (wide > s.shoulder + 0.1 ? '<br><small>Lebar melebihi bahu. Coba ruang ayun lengan pada sampel.</small>' : '') +
+      '</p>' +
+      (depth === null ? '' : '<button type="button" class="btn wide" data-sideopt="' + depth + '">Pakai pilihan ini</button>')
+    );
+  };
+  return (
+    '<div class="notice"><strong>Pilihan bentuk (lebar × tinggi × kedalaman)</strong>' +
+    row('Saat ini · tonjolan saku samping ' + cm(s.sideDepth), null) +
+    (s.sideDepth > 2 ? row('Tonjolan saku samping 2 cm', 2) : '') +
+    row('Tanpa saku samping', 0) +
+    '<small>Hanya saran. Volume mengikuti dasar target yang dipilih.</small></div>'
+  );
+}
+function bottleOption(s) {
+  return (
+    check('bottle15', 'Saku botol 1,5 L (kiri dan kanan)') +
+    (s.side ? check('sideCord', 'Tali elastis pengencang di saku samping') : '') +
+    (s.bottle15 && s.side
+      ? '<div class="notice"><strong>Saran saku botol</strong><br>Tonjolan ' + cm(s.sideDepth) + ' per sisi, tinggi saku ' + cm(s.sideH) +
+        '. Lebar total di bagian botol sekitar ' + cm(D.w + 2 * s.sideDepth) +
+        '.<br><small>Badan tidak dipersempit. Uji ayunan lengan dan tahanan botol pada sampel.</small></div>'
+      : '')
+  );
+}
 function sizingForm(home = false) {
   const s = state,
     auto = s.mode === 'target';
@@ -4417,10 +4486,10 @@ function sizingForm(home = false) {
           '</div>'
         : '') +
       check('shortFit', 'Sesuaikan bentuk badan dengan panjang punggung dan lebar bahu') +
-      (s.shortFit ? fitAdvice(s) : '<p class="small">Tinggi, lebar, dan kedalaman mengikuti proporsi seimbang, tanpa data tubuh.</p>');
+      (s.shortFit ? fitAdvice(s) + sideOptions(s) : '<p class="small">Tinggi, lebar, dan kedalaman mengikuti proporsi seimbang, tanpa data tubuh.</p>');
   } else form += nfield('h', 'Tinggi badan tas tanpa kain mulut (cm)', 0.1);
   if (!auto) form += nfield('w', 'Lebar (cm)', 0.1);
-  form += profileControls(s, D);
+  form += bottleOption(s) + profileControls(s, D) + testGuide();
   form += nfield(
     'rollPitch',
     'Kain per gulungan (cm)',
@@ -4654,7 +4723,7 @@ function constructionControls(s, d) {
   <div class="options44" role="group" aria-label="Konstruksi bodi dan collar">
   ${choice('integrated', 'Menyatu', '1 bahan')}${choice('separate', 'Terpisah', '1 bahan')}${choice('dual', 'Terpisah', '2 bahan')}
   </div><p class="small">${unit}</p>${mat}
-  ${grid(nfield('collar', 'Tinggi kain mulut jadi (cm)', 0.1), nfield('rollHem', 'Kelim mulut (cm)', 0.1), nfield('collarFill', 'Faktor isi kain mulut', 0.05, '0,5 = menyempit sampai pipih. 1 = terisi penuh.'))}
+  ${grid(nfield('collar', 'Tinggi kain mulut jadi (cm)', 0.1), nfield('rollHem', 'Kelim mulut (cm)', 0.1), nfield('collarFill', 'Faktor isi kain mulut', 0.05, '0,5 = menyempit sampai pipih. 1 = terisi penuh.'), nfield('pocketFactor', 'Faktor isi saku', 0.05, 'Perkiraan awal 0,65. Cocokkan dengan hasil ukur sampel.'))}
   <div class="dim44"><span>${joined ? 'Tinggi potong P01' : 'Ukuran potong P05'}</span><b>${joined ? cm(d.pieces.find((p) => p.id === 'P01').h) : fmt(d.perim + 2 * s.sa, 2) + ' × ' + cm(s.collar + s.rollHem + s.sa)}</b></div></div>`;
 }
 function profileControls(s, d) {
@@ -5115,6 +5184,15 @@ function setKey(k, v) {
   if (k === 'testLitres') state.sampleInput = v > 0 && D.closureValid ? makeSample(state, D, v) : null;
   const wasRectangle = Math.abs(state.dt - state.db) < 1e-6;
   state[k] = v;
+  if (k === 'bottle15') {
+    const d = defaults();
+    Object.assign(
+      state,
+      v
+        ? { side: true, sideDepth: 9.5, sideExtra: 11, sideH: 20, sideCord: true }
+        : { sideDepth: d.sideDepth, sideExtra: d.sideExtra, sideH: d.sideH, sideCord: false }
+    );
+  }
   if (k === 'db' && wasRectangle) state.dt = v;
   if (k === 'dt' || k === 'db') {
     if (Math.abs(state.dt - state.db) < 1e-6) state.flatBack = false;
@@ -5745,8 +5823,9 @@ function solve(s = state) {
     buckle15: 1 + (lifterActive ? 2 : 0),
     elastic:
       (s.front !== 'none' ? w / 100 : 0) + (s.side ? (2 * sideTopW) / 100 : 0) + (s.bottom ? db / 100 : 0),
-    shock: s.shock && s.front !== 'none' ? 1.5 : 0,
-    lock: s.shock && s.front !== 'none' ? 1 : 0,
+    // Tali saku samping: perkiraan per sisi = 2 × tonjolan + kedalaman tas + 15 cm sisa ikat.
+    shock: (s.shock && s.front !== 'none' ? 1.5 : 0) + (s.side && s.sideCord ? (2 * (2 * s.sideDepth + db + 15)) / 100 : 0),
+    lock: (s.shock && s.front !== 'none' ? 1 : 0) + (s.side && s.sideCord ? 2 : 0),
     thread: 1,
     // Empat sambungan vertikal menerus, atau satu sisi P05 + keliling sambungan.
     tape:
@@ -6587,7 +6666,7 @@ function renderStudio() {
         (state.front !== 'none'
           ? grid(
               nfield('frontH', 'Tinggi saku depan (cm)', 0.5),
-              nfield('frontDepth', 'Perkiraan isi menonjol (cm)', 0.5)
+              nfield('frontDepth', 'Tonjolan saku depan ke luar (cm)', 0.5)
             )
           : '') +
         check('side', 'Saku botol kiri dan kanan') +
@@ -6595,11 +6674,11 @@ function renderStudio() {
           ? grid(
               nfield('sideH', 'Tinggi saku botol (cm)', 0.5),
               nfield('sideExtra', 'Lebar ekstra lipatan (cm)', 0.5),
-              nfield('sideDepth', 'Perkiraan isi menonjol (cm)', 0.5)
+              nfield('sideDepth', 'Tonjolan saku samping ke luar (cm)', 0.5)
             ) + check('bottles', 'Tampilkan botol ilustratif')
           : '') +
         check('bottom', 'Saku elastis di bawah') +
-        (state.bottom ? nfield('bottomDepth', 'Perkiraan kedalaman isi saku bawah (cm)', 0.5) : '') +
+        (state.bottom ? nfield('bottomDepth', 'Tonjolan saku bawah ke luar (cm)', 0.5) : '') +
         check('shock', 'Shock cord depan');
       break;
     case 'harness':
@@ -6737,7 +6816,7 @@ function widthAdvice(s, d) {
     ? ''
     : '<br>Perkiraan hasil: tinggi ' + cm(p.h) + ', kedalaman ' + depth(p.dt, p.db) + ', volume ' + liters(p.liters) + ' (sekarang ' + liters(p.goal) + ').';
   const pocket = blocked
-    ? '<br>Saku samping membatasi lebar di bawah acuan ' + cm(l.widthLow) + '. Untuk mencapainya, coba kedalaman saku samping paling besar ' + cm(Math.floor((s.shoulder - l.widthLow) * 5) / 10) + '.'
+    ? '<br>Saku samping membatasi lebar di bawah acuan ' + cm(l.widthLow) + '. Untuk mencapainya, coba tonjolan saku samping paling besar ' + cm(Math.floor((s.shoulder - l.widthLow) * 5) / 10) + '.'
     : '';
   return (
     '<div class="notice' + (blocked ? ' warn' : '') + '"><strong>Lebar tas</strong><br>Sekarang ' + cm(d.w) + '. Saran untuk bahu ' + cm(s.shoulder) + ': ' + cm(p.w) + '.' +
@@ -6783,7 +6862,7 @@ function wearAdvice(s, d) {
     'Bahu ' + cm(s.shoulder),
     'Badan tas ' + fmt(pct, 0) + '% lebar bahu (acuan aplikasi 75–' + max + '%). ' +
       (d.loadedWidth > s.shoulder + 0.5
-        ? 'Dengan saku terisi lebarnya ' + cm(d.loadedWidth) + ', melewati bahu; kurangi lebar atau kedalaman saku samping agar ayunan lengan bebas.'
+        ? 'Dengan saku terisi lebarnya ' + cm(d.loadedWidth) + ', melewati bahu; kurangi lebar atau tonjolan saku samping agar ayunan lengan bebas.'
         : pct > max + 0.5 ? 'Kurangi lebar badan.' : pct < 74.5 ? 'Badan relatif sempit; cek kestabilan isi.' : 'Proporsi sesuai acuan.') +
       ' Saran lebar tali sekitar ' + cm(shoulderProfile(s).width) + ' (sekarang ' + cm(s.strapW) + ').'
   );
@@ -8017,6 +8096,15 @@ document.addEventListener('click', (e) => {
   }
   if (ds.model) {
     applyModel(ds.model);
+    return;
+  }
+  if (ds.sideopt !== undefined) {
+    pushUndo();
+    const depth = Number(ds.sideopt);
+    if (depth > 0) state.sideDepth = depth;
+    else state.side = false;
+    changed(true);
+    toast('Saku samping diperbarui. Gunakan Urungkan untuk kembali.');
     return;
   }
   if (ds.liter) {
