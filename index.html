@@ -6712,6 +6712,39 @@ function splayAdvice(s) {
     '</button>'
   );
 }
+// Titik awal 65% lebar bahu, tetap dalam batas aplikasi (termasuk ruang saku samping).
+function suggestedWidth(s) {
+  const l = fitLimits(s);
+  return clamp(Math.round(s.shoulder * 0.65 * 2) / 2, l.minW, l.maxW);
+}
+function widthAdvice(s, d) {
+  const tip = suggestedWidth(s),
+    same = Math.abs(tip - d.w) < 0.25;
+  return (
+    '<div class="notice"><strong>Lebar tas</strong><br>Sekarang ' + cm(d.w) + '. Saran untuk bahu ' + cm(s.shoulder) + ': ' + cm(tip) + '.' +
+    '<br><small>Tinggi disesuaikan agar volume sedekat mungkin dengan sekarang. Ukuran beralih ke manual.</small></div>' +
+    '<button type="button" class="btn wide" data-width' + (same ? ' disabled' : '') + '>' +
+    (same ? 'Lebar sudah sesuai saran' : 'Gunakan saran lebar tas ' + cm(tip)) +
+    '</button>'
+  );
+}
+function applyWidth() {
+  const w = suggestedWidth(state),
+    { dt, db } = D,
+    goal = D.achieved,
+    l = fitLimits(state),
+    litersAt = (h) => volumes(state, w, dt, db, h).achieved,
+    h = clamp(Math.round(seek(l.minH, l.maxH, goal, litersAt) * 10) / 10, ...NUM.h);
+  pushUndo();
+  Object.assign(state, { mode: 'manual', w, dt, db, h });
+  changed(true);
+  const diff = D.achieved - goal;
+  toast(
+    Math.abs(diff) > 0.2
+      ? 'Lebar diperbarui. Volume berubah menjadi ' + liters(D.achieved) + ' karena batas tinggi.'
+      : 'Lebar dan tinggi diperbarui. Cetak ulang pola.'
+  );
+}
 function wearAdvice(s, d) {
   const out = [],
     add = (ok, title, text) => out.push({ ok, title, text });
@@ -6755,6 +6788,7 @@ function wearAdvice(s, d) {
   return (
     '<h3>Saran saat tas dipakai</h3>' +
     out.map((a) => '<div class="notice ' + (a.ok ? '' : 'warn') + '"><strong>' + (a.ok ? 'Sesuai · ' : 'Perhatikan · ') + esc(a.title) + '</strong><br>' + esc(a.text) + '</div>').join('') +
+    widthAdvice(s, d) +
     splayAdvice(s) +
     '<p class="small">Perkiraan dari ukuran, bukan uji pas. Coba sampel terisi pada pemakai.</p>'
   );
@@ -6766,6 +6800,7 @@ function renderView() {
     advice.id = 'wearAdvice';
     $('viewNote').after(advice);
     advice.addEventListener('click', (e) => {
+      if (e.target.closest('[data-width]')) return applyWidth();
       if (!e.target.closest('[data-splay]')) return;
       pushUndo();
       state.splay = suggestedSplay(state);
