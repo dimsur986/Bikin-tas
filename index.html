@@ -5308,12 +5308,15 @@ function solve(s = state) {
   if (!arc) {
     if (s.hip !== 'none') backMarks.push(mk([0, hipY], [w, hipY], 'Sabuk pinggang'));
     if (validAnchor) {
+      // Pangkal miring: tepi luar lebih rendah. Panjang tanda tetap selebar ujung tali.
+      const half = (strapTop * Math.cos(STRAP_TILT)) / 2,
+        drop = strapTop * Math.sin(STRAP_TILT);
       for (const sign of [-1, 1]) {
         const x = w / 2 + (sign * s.splay) / 2;
         backMarks.push(
           mk(
-            [x - strapTop / 2, anchorY],
-            [x + strapTop / 2, anchorY],
+            [x - sign * half, anchorY],
+            [x + sign * half, anchorY + drop],
             sign < 0 ? 'Pangkal kiri' : 'Pangkal kanan'
           )
         );
@@ -6692,6 +6695,23 @@ function renderStudio() {
     );
   renderView();
 }
+// Celah tepi dalam acuan 7,5 cm (rentang 6,5-8,5 cm), pangkal miring 12 derajat.
+const STRAP_TILT = (12 * Math.PI) / 180,
+  STRAP_GAP = 7.5;
+const strapFoot = (s) => s.strapW * (s.strap === 'vest' ? 0.65 : 0.68) * Math.cos(STRAP_TILT);
+const suggestedSplay = (s) => clamp(Math.round((STRAP_GAP + strapFoot(s)) * 2) / 2, ...NUM.splay);
+function splayAdvice(s) {
+  const tip = suggestedSplay(s),
+    inner = (v) => v - strapFoot(s),
+    same = Math.abs(tip - s.splay) < 0.01;
+  return (
+    '<div class="notice"><strong>Jarak pangkal tali</strong><br>Sekarang ' + cm(s.splay) + ' antarpusat (celah tepi dalam ' + cm(inner(s.splay)) + '). Saran awal ' + cm(tip) + ' (celah ' + cm(inner(tip)) + ').' +
+    '<br><small>Acuan celah dalam 6,5–8,5 cm; pangkal miring 12° turun ke luar. Jika menggesek leher, tambah 0,5–1 cm. Jika melorot dari bahu, kurangi 0,5–1 cm.</small></div>' +
+    '<button type="button" class="btn wide" data-splay' + (same ? ' disabled' : '') + '>' +
+    (same ? 'Saran sudah dipakai' : 'Gunakan saran jarak pangkal ' + cm(tip)) +
+    '</button>'
+  );
+}
 function wearAdvice(s, d) {
   const out = [],
     add = (ok, title, text) => out.push({ ok, title, text });
@@ -6735,6 +6755,7 @@ function wearAdvice(s, d) {
   return (
     '<h3>Saran saat tas dipakai</h3>' +
     out.map((a) => '<div class="notice ' + (a.ok ? '' : 'warn') + '"><strong>' + (a.ok ? 'Sesuai · ' : 'Perhatikan · ') + esc(a.title) + '</strong><br>' + esc(a.text) + '</div>').join('') +
+    splayAdvice(s) +
     '<p class="small">Perkiraan dari ukuran, bukan uji pas. Coba sampel terisi pada pemakai.</p>'
   );
 }
@@ -6744,6 +6765,13 @@ function renderView() {
     advice = document.createElement('div');
     advice.id = 'wearAdvice';
     $('viewNote').after(advice);
+    advice.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-splay]')) return;
+      pushUndo();
+      state.splay = suggestedSplay(state);
+      changed(true);
+      toast('Jarak pangkal diperbarui. Cetak ulang pola P01.');
+    });
   }
   advice.hidden = view !== 'fit' && view !== 'avatar';
   advice.innerHTML = advice.hidden ? '' : wearAdvice(state, D);
