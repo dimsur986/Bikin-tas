@@ -1374,7 +1374,7 @@ button#build44 strong{color:#d4fc97;white-space:nowrap}
         <div class="tools43" aria-label="Simulasi dan pengujian">
  <button class="btn" data-jump="physics"><span aria-hidden="true">→</span><strong>Isi &amp; beban</strong><small>Hitung pusat massa</small></button>
  <button class="btn" data-jump="avatar"><span aria-hidden="true">→</span><strong>Avatar 3D</strong><small>Cek posisi ransel</small></button>
- <button class="btn" data-jump="calibration"><span aria-hidden="true">→</span><strong>Kalibrasi</strong><small>Koreksi volume dari sampel</small></button>
+ <button class="btn" data-jump="calibration"><span aria-hidden="true">→</span><strong>Koreksi ukuran</strong><small>Koreksi volume dari sampel</small></button>
  <button class="btn" data-jump="stress"><span aria-hidden="true">→</span><strong>Beban jahitan</strong><small>Simulasikan gaya tarik</small></button>
  </div>
  <div class="card">
@@ -1454,7 +1454,7 @@ button#build44 strong{color:#d4fc97;white-space:nowrap}
                   ><button class="btn" data-angle="35">Reset 35°</button>
                 </div>
               </div>
-              <div class="row between" id="toggleMouth"><small id="mouthStatus"></small><button class="btn" id="toggleRolls" type="button">Buka collar</button></div>
+              <div class="row between" id="toggleMouth"><small id="mouthStatus"></small><button class="btn" id="toggleRolls" type="button">Buka kain mulut</button></div>
               <p id="viewNote" class="small"></p>
               <div id="fitReport" hidden></div>
               <div id="studioMetrics" class="metrics"></div>
@@ -1469,7 +1469,7 @@ button#build44 strong{color:#d4fc97;white-space:nowrap}
             <div class="tabs" id="componentTabs"></div>
             <div id="componentFields"></div>
             <p class="small">
-              Perubahan dimensi, material, dan komponen langsung memperbarui pola serta estimasi bahan.
+              Perubahan dimensi, material, dan komponen langsung memperbarui pola serta perkiraan bahan.
             </p>
             <button class="btn primary wide" data-go="pattern">Periksa pola potong →</button>
           </div>
@@ -1610,7 +1610,7 @@ button#build44 strong{color:#d4fc97;white-space:nowrap}
         <div class="card">
           <h2>Unduh dokumen proyek</h2>
           <p class="small">
-            PDF berisi pola per lembar A4 dengan overlap 10 mm, skala 1:1 dan garis kalibrasi 50 mm. Cetak pada
+            PDF berisi pola per lembar A4 dengan tumpang tindih 10 mm, skala 1:1 dan garis koreksi ukuran 50 mm. Cetak pada
             Actual size / 100%, jangan Fit to page.
           </p>
           <div class="grid">
@@ -1736,7 +1736,7 @@ const $ = (id) => document.getElementById(id),
 const PRESETS = {
   custom: {
     label: 'Custom grafis',
-    desc: 'Frameless · saku mesh · S-curve',
+    desc: 'Tanpa rangka · saku jaring · tali lengkung S',
     color: '#7861a4',
     frame: 'none',
     strap: 's',
@@ -1784,7 +1784,7 @@ const PRESETS = {
   },
   ventilated: {
     label: 'Ventilated framed',
-    desc: 'Rangka lengkung eksternal · mesh ventilasi',
+    desc: 'Rangka lengkung eksternal · jaring ventilasi',
     color: '#267d73',
     frame: 'arc',
     strap: 's',
@@ -1816,7 +1816,7 @@ const PRESETS = {
   },
   fastpack: {
     label: 'Fastpack',
-    desc: 'Frameless · vest · saku bawah',
+    desc: 'Tanpa rangka · tali model rompi · saku bawah',
     color: '#394d57',
     frame: 'none',
     strap: 'vest',
@@ -1833,35 +1833,35 @@ const PRESETS = {
 };
 const MATS = {
   body: ['Kain badan', 'Laminat / DCF', 100, 150, '#7861a4'],
-  collar: ['Kain collar P05', 'Nylon ripstop 70D', 75, 150, '#328f83'],
+  collar: ['Kain mulut P05', 'Nylon ripstop 70D', 75, 150, '#328f83'],
   base: ['Kain alas / saku solid', 'Gridstop', 160, 145, '#465762'],
-  mesh: ['Kain saku elastis', 'Stretch mesh', 160, 145, '#8a9d83'],
+  mesh: ['Kain saku elastis', 'Stretch jaring', 160, 145, '#8a9d83'],
   strap: ['Kain luar tali', 'Nylon ripstop', 115, 145, '#58766a'],
-  lining: ['Kain dalam tali', 'Spacer mesh', 230, 140, '#a49b85'],
+  lining: ['Kain dalam tali', 'Spacer jaring', 230, 140, '#a49b85'],
   foam: ['Busa tali / sabuk', 'EVA', 280, 100, '#c3a171'],
   reinforce: ['Kain penguat', 'Nylon kuat', 220, 145, '#8d7771'],
-  arcMesh: ['Mesh punggung penahan tegangan', 'Mesh struktural rendah mulur', 190, 145, '#4c817f']
+  arcMesh: ['Jaring punggung penahan tegangan', 'Jaring struktural rendah mulur', 190, 145, '#4c817f']
 };
 const HW = {
-  web25: ['Webbing 25 mm', 'm', 18],
-  web15: ['Webbing 15 mm', 'm', 10],
-  buckle25: ['Buckle 25 mm', 'pcs', 12],
+  web25: ['Tali pita 25 mm', 'm', 18],
+  web15: ['Tali pita 15 mm', 'm', 10],
+  buckle25: ['Gesper 25 mm', 'pcs', 12],
   ladder: ['Ladder lock 25 mm', 'pcs', 7],
-  buckle15: ['Buckle 15 mm', 'pcs', 6],
+  buckle15: ['Gesper 15 mm', 'pcs', 6],
   elastic: ['Elastis / binding saku · acuan tepi jadi', 'm', 8],
   shock: ['Shock cord', 'm', 7],
   lock: ['Cord lock', 'pcs', 3],
   thread: ['Benang + finishing (alokasi)', 'set', 12],
   tape: ['Seam tape / binding', 'm', 8],
   frame: ['Set rangka / stay / sit-pad', 'set', 100],
-  stiff: ['Pengaku mulut roll-top', 'm', 12],
-  arcRail: ['Rail lengkung siap pakai (estimasi panjang)', 'm', 55],
+  stiff: ['Pengaku mulut gulung', 'm', 12],
+  arcRail: ['Batang lengkung siap pakai (perkiraan panjang)', 'm', 55],
   arcBar: ['Batang silang rangka (panjang antar pusat)', 'm', 45],
   arcJoint: ['Sambungan rail–batang silang', 'pcs', 8],
   arcEnd: ['Pelindung ujung rail', 'pcs', 3],
   arcMount: ['Set dudukan / spacer rangka ke badan', 'pcs', 12],
-  arcAdjust: ['Pengencang mesh yang kompatibel', 'pcs', 5],
-  arcWeb: ['Webbing struktural mesh / harness / dudukan', 'm', 22],
+  arcAdjust: ['Pengencang jaring yang kompatibel', 'pcs', 5],
+  arcWeb: ['Tali pita struktural jaring / harness / dudukan', 'm', 22],
   arcBelt: ['Set adaptor sabuk ke batang bawah', 'set', 25]
 };
 const editable = ['P01', 'P02', 'P03L', 'P03R', 'P04'];
@@ -2063,11 +2063,11 @@ const NUM = {
   poleHigh: [51, 92],
   gripSpan: [6, 16],
   goal: [100, 5000],
-  target: [10, 70],
-  w: [18, 42],
-  dt: [10, 30],
-  db: [10, 30],
-  h: [30, 80],
+  target: [0.5, 2000],
+  w: [1, 500],
+  dt: [1, 500],
+  db: [1, 500],
+  h: [1, 500],
   collar: [12, 32],
   rolls: [0, 5],
   rollPitch: [2.5, 6],
@@ -2076,10 +2076,10 @@ const NUM = {
   hem: [1, 4],
   rollHem: [1, 4],
   lastTaper: [-20, 20],
-  torso: [32, 60],
-  height: [140, 205],
-  weight: [35, 150],
-  shoulder: [28, 60],
+  torso: [10, 150],
+  height: [50, 280],
+  weight: [10, 400],
+  shoulder: [10, 150],
   chest: [60, 150],
   waist: [55, 150],
   load: [0, 25],
@@ -2667,7 +2667,7 @@ function fitLimits(s) {
     widthBudget = s.shoulder - 2 * sideOut;
   const anchorMinH = level + FIT.minSewableZone;
   const minH = Math.max(anchorMinH, s.frame === 'arc' ? level + s.arcRise + FIT.arcTop : 0);
-  const maxH = Math.min(80, Math.max(minH, level + (rigid ? 11 : 8)));
+  const maxH = Math.min(NUM.h[1], Math.max(minH, level + (rigid ? 11 : 8)));
   // Sisakan ruang untuk dudukan dan tempatkan ujung rangka di atas bahu.
   const aimRise =
     internal(s) && s.lifter
@@ -2676,7 +2676,7 @@ function fitLimits(s) {
         ? s.arcRise + FIT.arcTop
         : 5;
   const preferredH = clamp(level + aimRise, minH, maxH);
-  const maxW = Math.max(18, Math.min(42, widthHigh, widthBudget, maxH / aspect));
+  const maxW = Math.max(18, Math.min(NUM.w[1], widthHigh, widthBudget, maxH / aspect));
   const minW = Math.min(maxW, Math.max(18, widthLow));
   return {
     rigid,
@@ -2777,77 +2777,45 @@ function depthInterval(s, w) {
   const hi = Math.max(lo, Math.min(cap.base, cap.top - gap));
   return { gap, lo, hi };
 }
-// Mode eksperimen: mulai dari hasil profil, lalu lewati batas hanya bila target belum tercapai.
-// Urutan perubahan: tinggi, kedalaman (kemiringan tetap), kemudian lebar.
-function sizePack(s, limits) {
-  const base = sizePackProfile(s, limits);
-  if (!s.experiment || s.mode === 'manual') return base;
-  let { w, h, dt, db } = base;
-  const goal = s.target,
-    cap = (w, dt, db, h) => volumes(s, w, dt, db, h).achieved,
-    dLo = Math.max(NUM.dt[0] - dt, NUM.db[0] - db),
-    dHi = Math.min(NUM.dt[1] - dt, NUM.db[1] - db),
-    capacityRange = [
-      cap(NUM.w[0], dt + dLo, db + dLo, limits.minH),
-      cap(NUM.w[1], dt + dHi, db + dHi, NUM.h[1])
-    ];
-  if (Math.abs(cap(w, dt, db, h) - goal) > FIT.volumeTolerance) {
-    const up = goal > cap(w, dt, db, h);
-    h = seek(up ? h : limits.minH, up ? NUM.h[1] : h, goal, (v) => cap(w, dt, db, v));
-    const x = seek(up ? 0 : Math.min(0, dLo), up ? Math.max(0, dHi) : 0, goal, (v) => cap(w, dt + v, db + v, h));
-    dt += x;
-    db += x;
-    w = seek(up ? w : NUM.w[0], up ? NUM.w[1] : w, goal, (v) => cap(v, dt, db, h));
-  }
-  return { w, h, dt, db, capacityRange };
+// Mode target: bentuk saran diambil dari profil badan, lalu lebar, tinggi, dan kedalaman
+// diskalakan bersama sampai volumenya sama dengan yang diminta. Ini saran, bukan batas.
+// Mode eksperimen (manual): ukuran pemakai dipakai apa adanya.
+const BALANCE = Object.freeze({ w: 1.5, h: 3.1 });
+function bodyShape(s) {
+  if (!s.shortFit) return { w: BALANCE.w, h: BALANCE.h, d: 1 };
+  const w = 0.775 * s.shoulder;
+  return { w, h: hipLine(s) + s.torso + 5, d: w / BALANCE.w };
 }
-function sizePackProfile(s, limits) {
-  const { minH, maxH, preferredH, minW, maxW, aspect } = limits;
-  if (s.mode === 'manual') return { w: s.w, h: s.h, dt: s.dt, db: s.db, capacityRange: null };
-  const target = s.target;
-  const capacity = (w, dt, db, h) => volumes(s, w, dt, db, h).achieved;
-  if (!s.shortFit) {
-    const litersAt = (h) => capacity(s.w, s.dt, s.db, h);
-    return {
-      w: s.w,
-      dt: s.dt,
-      db: s.db,
-      h: seek(minH, maxH, target, litersAt),
-      capacityRange: [litersAt(minH), litersAt(maxH)]
-    };
-  }
-
-  // Sisakan ruang P18 dan dudukan agar lifter aktif bila memungkinkan.
-  const rise =
-    internal(s) && s.lifter ? FIT.frameEnd + Math.max(FIT.clearance, s.lifterRun * Math.tan(Math.PI / 6)) : 0;
-  const hMin = (w) => Math.min(maxH, Math.max(minH, w * aspect, limits.level + rise));
-  const requested = s.dt - s.db;
-  // Cari lebar minimum yang masih mendukung kemiringan pilihan. Bila
-  // bahkan lebar maksimum tidak cukup, laporkan keterbatasan pada QC.
-  const fitsGap = (w) => Math.abs(depthInterval(s, w).gap - requested) < FIT.eps;
-  let first = minW;
-  if (!fitsGap(first)) {
-    const best = depthInterval(s, maxW).gap;
-    first = seek(minW, maxW, Math.abs(best), (w) => Math.abs(depthInterval(s, w).gap));
-  }
-  const extreme = (w, upper) => {
-    const { lo, hi, gap } = depthInterval(s, w),
-      b = upper ? hi : lo;
-    return capacity(w, b + gap, b, upper ? maxH : hMin(w));
+// Tinggi ditetapkan; lebar dan kedalaman rata-rata diskalakan bersama agar volume tetap.
+function keepVolume(s, p, h, goal) {
+  const gap = p.dt - p.db,
+    mean = (p.dt + p.db) / 2;
+  const shape = (m) => {
+    const d = Math.max(mean * m, Math.abs(gap) / 2 + 1);
+    return { w: p.w * m, h, dt: d + gap / 2, db: d - gap / 2 };
   };
-  const low = (w) => extreme(w, false),
-    high = (w) => extreme(w, true);
-  const capacityRange = [low(first), high(maxW)];
-  let w = clamp(s.w, first, maxW);
-  if (target < low(w)) w = seek(first, w, target, low);
-  else if (target > high(w)) w = seek(w, maxW, target, high);
-  const { lo, hi, gap } = depthInterval(s, w);
-  const at = (b, h) => capacity(w, b + gap, b, h);
-  let h = clamp(preferredH, hMin(w), maxH);
-  if (target < at(lo, h)) h = seek(hMin(w), h, target, (v) => at(lo, v));
-  else if (target > at(hi, h)) h = seek(h, maxH, target, (v) => at(hi, v));
-  const db = seek(lo, hi, target, (b) => at(b, h));
-  return { w, h, dt: db + gap, db, capacityRange };
+  const m = seek(0.05, 20, goal, (x) => {
+    const q = shape(x);
+    return volumes(s, q.w, q.dt, q.db, h).achieved;
+  });
+  return shape(m);
+}
+function sizePack(s, limits) {
+  if (s.mode === 'manual') return { w: s.w, h: s.h, dt: s.dt, db: s.db, capacityRange: null };
+  const base = bodyShape(s),
+    gap = s.dt - s.db;
+  const shape = (k) => {
+    const d = Math.max(base.d * k, Math.abs(gap) / 2 + 1);
+    return { w: base.w * k, h: base.h * k, dt: d + gap / 2, db: d - gap / 2 };
+  };
+  const capacity = (k) => {
+    const p = shape(k);
+    return volumes(s, p.w, p.dt, p.db, p.h).achieved;
+  };
+  let result = shape(seek(0.02, 40, s.target, capacity));
+  // Pangkal tali perlu ruang jahit: pakai tinggi minimum, volume tetap sesuai target.
+  if (result.h < limits.minH) result = keepVolume(s, result, limits.minH, s.target);
+  return { ...result, capacityRange: null };
 }
 
 // Koordinat G, pangkal dan dudukan diukur dari batas atas badan pada P01, tanpa collar.
@@ -2925,24 +2893,12 @@ function fitQC(s, d, warnings) {
     );
   if (!d.validAnchor) {
     warn(
-      'P01 · Badan terlalu pendek untuk pangkal tali. Naikkan tinggi tanpa collar menjadi minimal ' +
+      'P01 · Badan terlalu pendek untuk pangkal tali. Naikkan tinggi tanpa kain mulut menjadi minimal ' +
         fmt(upTenth(l.minH)) +
-        ' cm atau ukur ulang torso C7–pinggul. Tanda pangkal ditangguhkan. Panjang tali tidak diubah.',
+        ' cm atau ukur ulang panjang punggung C7–pinggul. Tanda pangkal ditangguhkan. Panjang tali tidak diubah.',
       'error'
     );
   }
-  if (w > s.shoulder + FIT.eps)
-    warn('Lebar badan melampaui bahu. Kurangi hingga paling lebar ' + fmt(s.shoulder) + ' cm.', 'error');
-  if (w < l.widthLow - FIT.eps || w > l.widthHigh + FIT.eps)
-    warn(
-      'Lebar badan ' +
-        fmt((100 * w) / s.shoulder) +
-        '% dari bahu. Rentang desain ' +
-        fmt(l.widthLow) +
-        '–' +
-        fmt(l.widthHigh) +
-        ' cm. Cek ruang pangkal dan ayunan lengan.'
-    );
   if (loadedWidth > s.shoulder + FIT.eps)
     warn(
       'Lebar terisi ' +
@@ -2952,24 +2908,6 @@ function fitQC(s, d, warnings) {
         ' cm. Kurangi lebar atau batasi tonjolan tiap saku hingga ' +
         fmt(Math.max(0, (s.shoulder - w) / 2)) +
         ' cm.'
-    );
-  if (h / w < l.aspect - FIT.eps)
-    warn(
-      'Badan terlalu lebar untuk tingginya. Usahakan tinggi ÷ lebar ≥ ' +
-        fmt(l.aspect, 2) +
-        ' agar lengan bebas.'
-    );
-  if (h > l.maxH + FIT.eps)
-    warn(
-      'Periksa tinggi panel dan ruang kepala. Batas kerja profil ini ' + fmt(l.maxH) + ' cm tanpa collar.'
-    );
-  if (dt > depthCap.top + FIT.eps || db > depthCap.base + FIT.eps)
-    warn(
-      'Kedalaman melebihi panduan profil. Usahakan atas ≤ ' +
-        fmt(depthCap.top, 2) +
-        ' cm dan alas ≤ ' +
-        fmt(depthCap.base, 2) +
-        ' cm. Jaga isi berat dekat punggung.'
     );
   if (s.strap === 's' && (s.strapW < profile.low || s.strapW > profile.high))
     warn(
@@ -2983,7 +2921,7 @@ function fitQC(s, d, warnings) {
     );
   if (s.lifter && !l.rigid)
     warn(
-      'Load lifter dinonaktifkan. Tanpa rangka struktural, termasuk dengan sit-pad, tarikan atas tidak efektif untuk transfer beban ke pinggul.'
+      'Tali penarik atas dinonaktifkan. Tanpa rangka struktural, termasuk dengan sit-pad, tarikan atas tidak efektif untuk transfer beban ke pinggul.'
     );
   if (l.rigid && s.lifter && !d.lifterActive) {
     const tip = internal(s)
@@ -2991,11 +2929,11 @@ function fitQC(s, d, warnings) {
         fmt(d.suggestedHeight) +
         ' cm dan sesuaikan ujung stay.'
       : 'Periksa tinggi rail dan posisi batang atas Arc.';
-    warn('Load lifter ditangguhkan. Titik tarik harus ditopang rangka dan cukup tinggi di atas bahu. ' + tip);
+    warn('Tali penarik atas ditangguhkan. Titik tarik harus ditopang rangka dan cukup tinggi di atas bahu. ' + tip);
   }
   if (d.lifterActive && d.lifterAngle > 60 + FIT.eps)
     warn(
-      'Sudut load lifter ' +
+      'Sudut tali penarik atas ' +
         fmt(d.lifterAngle) +
         '° terlalu curam. Dekatkan kenaikan vertikal ke jarak horizontal dan uji sekitar 45°.'
     );
@@ -3010,12 +2948,10 @@ function fitQC(s, d, warnings) {
     warn('Gunakan sabuk busa yang terhubung ke rangka untuk membantu transfer beban ke pinggul.');
   if (!l.rigid && s.hip !== 'web')
     warn(
-      'Tanpa rangka struktural, utamakan sabuk webbing untuk stabilisasi. Sabuk busa saja tidak menjamin transfer beban.'
+      'Tanpa rangka struktural, utamakan sabuk tali pita untuk stabilisasi. Sabuk busa saja tidak menjamin transfer beban.'
     );
   if (s.baseLift > 0 && s.hip !== 'none')
     warn('Alas berada ' + fmt(s.baseLift, 1) + ' cm di atas pinggul: sabuk pinggang tidak pada posisinya. Pilih tanpa sabuk, atau turunkan alas.');
-  if (s.mode === 'target' && s.experiment)
-    warn('Mode eksperimen aktif: batas profil tubuh tidak membatasi target liter. Uji sampel sebelum produksi.');
   if (d.closureValid && s.mode === 'target' && Math.abs(d.achieved - s.target) > FIT.volumeTolerance)
     warn(
       'Target ' +
@@ -3027,22 +2963,22 @@ function fitQC(s, d, warnings) {
         ' L. ' +
         (d.achieved < s.target
           ? 'Kurangi target atau evaluasi model berangka dan ruang kepala.'
-          : 'Naikkan target atau kurangi kedalaman dan sisa collar jika memungkinkan. Pertahankan zona jahit.')
+          : 'Naikkan target atau kurangi kedalaman dan sisa kain mulut jika memungkinkan. Pertahankan zona jahit.')
     );
   if (!d.closureValid)
     warn(
-      'Collar · Tiga gulungan memerlukan ' +
+      'Kain mulut · Tiga gulungan memerlukan ' +
         fmt(3 * s.rollPitch) +
-        ' cm. Tambah tinggi collar untuk menghitung kapasitas tertutup.',
+        ' cm. Tambah tinggi kain mulut untuk menghitung kapasitas tertutup.',
       'error'
     );
   if (s.rolls !== FIT.rolls && !d.activeClosureValid)
-    warn('Kain collar tidak cukup untuk gulungan simulasi. Tinggi badan tetap utuh.');
+    warn('Kain mulut tidak cukup untuk gulungan simulasi. Tinggi badan tetap utuh.');
   if (s.rolls < 3)
     warn('Simulasi kurang dari tiga gulungan. Ruang ekstra ini tidak termasuk kapasitas tertutup nominal.');
   if (isPleated(s))
     warn(
-      'Saku non-elastis · volume hanya estimasi. Wajib membuat sampel lipatan dan menguji panjang tepi setelah gathering sebelum memotong kain akhir.'
+      'Saku non-elastis · volume hanya perkiraan. Wajib membuat sampel lipatan dan menguji panjang tepi setelah dikerut sebelum memotong kain akhir.'
     );
   if (s.side && s.sideExtra === 0 && s.sideDepth > 0)
     warn('P07 · Saku solid datar tanpa tambahan lipatan. Tonjolan isi harus diuji dengan botol sebenarnya.');
@@ -3176,7 +3112,7 @@ function inspectMounts(s, d, anchors, alerts) {
         d.frameLength / 2 + 1.5,
         d.frameLength / 2
       );
-      if (d.lifterActive) add('load lifter', d.frameX, d.lifterTop);
+      if (d.lifterActive) add('tali penarik atas', d.frameX, d.lifterTop);
     }
     const grouped = new Map();
     for (const sign of [-1, 1]) {
@@ -3349,7 +3285,7 @@ function arcDiagram(a, physical = false) {
     o +=
       txt(10, 14, 'Samping', 'font-size="11" fill="#20382d" font-weight="bold"') +
       txt(rx, 14, 'Belakang', 'font-size="11" fill="#20382d" font-weight="bold"') +
-      txt(7, 253, `Cokelat: rail • hijau: batang silang • teal: mesh`, 'font-size="10" fill="#20382d"') +
+      txt(7, 253, `Cokelat: rail • hijau: batang silang • teal: jaring`, 'font-size="10" fill="#20382d"') +
       txt(
         7,
         266,
@@ -3360,7 +3296,7 @@ function arcDiagram(a, physical = false) {
   return o + '</svg>';
 }
 function arcDetails(a, s, interactive = true) {
-  return `<div class="notice warn"><strong>Arc eksternal — prototipe modular.</strong> Rail lengkung siap pakai, bukan instruksi membengkokkan karbon. Badan tetap berpanel datar; spacer menghubungkan badan ke rail, mesh direntangkan pada bidang chord. Tidak menyalin rangka bermerek. Angka geometri bukan rating beban.</div><div class="metrics">${metric('Panjang rail / sisi (garis pusat)', fmt(a.railLen, 2) + ' cm')}${metric('Jarak ujung rail (chord)', fmt(a.chord, 2) + ' cm')}${metric('Jarak antar pusat rail', fmt(a.span) + ' cm')}${metric('Jari-jari lengkung', fmt(a.R, 1) + ' cm')}${metric('Ruang udara nominal', fmt(a.gap) + ' cm')}${metric('Sisa gap jika mesh melendut', fmt(a.gapLoaded) + ' cm')}${metric('Mesh jadi', fmt(a.meshW) + ' × ' + fmt(a.meshH) + ' cm')}${metric('Tinggi batang bahu dari pinggul', fmt(a.shoulderSafe) + ' cm') + metric('Load lifter', a.lifterAngle === null ? 'Tidak aktif' : fmt(a.lifterAngle) + '°')}</div>${arcDiagram(a)}<p class="small">Gap adalah jarak bidang mesh dari bidang panel belakang, belum memperhitungkan tebal mesh, tubuh, atau tonjolan isi tas. Lendutan adalah input perkiraan, bukan hasil simulasi kekuatan. Panjang batang silang = ${fmt(a.span)} cm antar pusat, bukan panjang potong sambungan.</p>${interactive ? '<button class="btn" data-arc-template="1">Unduh profil rail 1:1 (SVG)</button>' : ''}<h3>Ukuran penempatan komponen</h3><div class="listrow"><span>Posisi 3 batang silang dari pinggul (sepanjang panel)</span><strong>${a.barUs.map((u) => fmt(u, 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Posisi 3 dudukan per sisi dari pinggul</span><strong>${a.mounts.map((u) => fmt(u, 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Jarak pusat rail ke panel pada dudukan bawah / tengah / atas</span><strong>${a.mounts.map((u) => fmt(a.profile(u), 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Batang silang, panjang antar pusat rail</span><strong>3 × ${fmt(a.span, 2)} cm</strong></div><h3>Jalur beban & perakitan</h3><p class="small">Badan → dudukan atas/tengah/bawah → dua rail → batang pinggul → adaptor sabuk berlapis busa. Tali bahu di batang tengah/atas (posisi torso), load lifter di batang atas; mesh hanya penopang kontak punggung. Pasang dudukan, sambungan dan pengencang sesuai komponen fisik kompatibel; lakukan uji meja tanpa pemakai sebelum fitting bertahap.</p>`;
+  return `<div class="notice warn"><strong>Arc eksternal — prototipe modular.</strong> Batang lengkung siap pakai, bukan instruksi membengkokkan karbon. Badan tetap berpanel datar; spacer menghubungkan badan ke rail, jaring direntangkan pada bidang chord. Tidak menyalin rangka bermerek. Angka geometri bukan rating beban.</div><div class="metrics">${metric('Panjang rail / sisi (garis pusat)', fmt(a.railLen, 2) + ' cm')}${metric('Jarak ujung rail (chord)', fmt(a.chord, 2) + ' cm')}${metric('Jarak antar pusat rail', fmt(a.span) + ' cm')}${metric('Jari-jari lengkung', fmt(a.R, 1) + ' cm')}${metric('Ruang udara nominal', fmt(a.gap) + ' cm')}${metric('Sisa gap jika jaring melendut', fmt(a.gapLoaded) + ' cm')}${metric('Jaring jadi', fmt(a.meshW) + ' × ' + fmt(a.meshH) + ' cm')}${metric('Tinggi batang bahu dari pinggul', fmt(a.shoulderSafe) + ' cm') + metric('Tali penarik atas', a.lifterAngle === null ? 'Tidak aktif' : fmt(a.lifterAngle) + '°')}</div>${arcDiagram(a)}<p class="small">Gap adalah jarak bidang jaring dari bidang panel belakang, belum memperhitungkan tebal jaring, tubuh, atau tonjolan isi tas. Lendutan adalah input perkiraan, bukan hasil simulasi kekuatan. Panjang batang silang = ${fmt(a.span)} cm antar pusat, bukan panjang potong sambungan.</p>${interactive ? '<button class="btn" data-arc-template="1">Unduh profil rail 1:1 (SVG)</button>' : ''}<h3>Ukuran penempatan komponen</h3><div class="listrow"><span>Posisi 3 batang silang dari pinggul (sepanjang panel)</span><strong>${a.barUs.map((u) => fmt(u, 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Posisi 3 dudukan per sisi dari pinggul</span><strong>${a.mounts.map((u) => fmt(u, 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Jarak pusat rail ke panel pada dudukan bawah / tengah / atas</span><strong>${a.mounts.map((u) => fmt(a.profile(u), 2)).join(' / ')} cm</strong></div><div class="listrow"><span>Batang silang, panjang antar pusat rail</span><strong>3 × ${fmt(a.span, 2)} cm</strong></div><h3>Jalur beban & perakitan</h3><p class="small">Badan → dudukan atas/tengah/bawah → dua rail → batang pinggul → adaptor sabuk berlapis busa. Tali bahu di batang tengah/atas (posisi panjang punggung), tali penarik atas di batang atas; jaring hanya penopang kontak punggung. Pasang dudukan, sambungan dan pengencang sesuai komponen fisik kompatibel; lakukan uji meja tanpa pemakai sebelum fitting bertahap.</p>`;
 }
 function gearPlan(s, d) {
   const { w, h, dt, db } = d;
@@ -3387,9 +3323,9 @@ function gearPlan(s, d) {
         names[s.cinchSide] +
         ' pada ' +
         fmt(y, 1) +
-        ' cm. Tiap sisi memakai webbing 15 mm, 10 + ' +
+        ' cm. Tiap sisi memakai tali pita 15 mm, 10 + ' +
         (l - 10) +
-        ' cm dan 1 buckle.'
+        ' cm dan 1 gesper.'
     );
     for (let k of sides(s.cinchSide)) anchors.push({ k, y, label, kind: 'belt' });
   }
@@ -3418,7 +3354,7 @@ function gearPlan(s, d) {
     items.push(
       'G · pegangan pada P01, 3 cm di bawah batas atas badan. Jarak pusat ' +
         s.gripSpan +
-        ' cm. Webbing 25 mm sepanjang ' +
+        ' cm. Tali pita 25 mm sepanjang ' +
         (s.gripSpan + 18) +
         ' cm.'
     );
@@ -3447,7 +3383,7 @@ function gearFields() {
   return (
     '<div class="row between"><h2>Aksesori modular</h2><span class="tag">+ ' +
     fmt(extra, 1) +
-    ' g / tas</span></div><p class="small">Posisi diukur dari alas terhadap tinggi badan tanpa collar. Kiri dan kanan mengikuti pemakai.</p>' +
+    ' g / tas</span></div><p class="small">Posisi diukur dari alas terhadap tinggi badan tanpa kain mulut. Kiri dan kanan mengikuti pemakai.</p>' +
     check('cinch', 'Tali kompresi 15 mm') +
     (state.cinch
       ? select('cinchSide', 'Panel kompresi', opts) +
@@ -3485,7 +3421,7 @@ function gearFields() {
         g.items.map((v) => '<p class="small">' + v + '</p>').join('') +
         '<p class="small">M01 · ' +
         g.count +
-        ' penguat 4 × 4 cm. Panjang tali merupakan estimasi untuk prototipe. Periksa lipatan, pengunci, dan kekuatan jahitan sebelum digunakan.</p><button class="btn wide" data-go="pattern">Periksa pola</button>'
+        ' penguat 4 × 4 cm. Panjang tali merupakan perkiraan untuk prototipe. Periksa lipatan, pengunci, dan kekuatan jahitan sebelum digunakan.</p><button class="btn wide" data-go="pattern">Periksa pola</button>'
       : '<p class="small">Aktifkan aksesori untuk menambahkan penguat dan tanda jahit.</p>')
   );
 }
@@ -3924,7 +3860,7 @@ function trials() {
           ]
         ]
       : []),
-    ['testScale', 'Garis kalibrasi PDF 1:1', 'mm', 50]
+    ['testScale', 'Garis koreksi ukuran PDF 1:1', 'mm', 50]
   ];
   return rows.map(([key, name, u, ref]) => [
     key,
@@ -3938,7 +3874,7 @@ function trials() {
 function lab4() {
   updateForm(
     $('trialBody'),
-    '<p class="small">Cetak PDF 1:1 pada 100%. Ukur garis 50 mm sebelum memotong. Bandingkan panel jadi tanpa collar dan timbang tas kosong. Isi 0 jika belum diukur.</p>' +
+    '<p class="small">Cetak PDF 1:1 pada 100%. Ukur garis 50 mm sebelum memotong. Bandingkan panel jadi tanpa kain mulut dan timbang tas kosong. Isi 0 jika belum diukur.</p>' +
       trials()
         .map(
           ([key, name, u, ref, v, d]) =>
@@ -3956,7 +3892,7 @@ function lab4() {
       (state.testScale && Math.abs(state.testScale - 50) > 0.25
         ? '<div class="notice error">Periksa skala cetak. Selisih melebihi 0,25 mm pada garis 50 mm.</div>'
         : '') +
-      '<div class="row"><button class="btn" id="trialCSV">Unduh lembar uji CSV</button><button class="btn" id="trialReset">Kosongkan hasil &amp; referensi</button><button class="btn" data-jump="calibration">Kalibrasi volume</button></div><p class="small">Hasil tersimpan bersama proyek dan dibandingkan dengan desain aktif. Ekspor sebelum mengubah desain.</p>'
+      '<div class="row"><button class="btn" id="trialCSV">Unduh lembar uji CSV</button><button class="btn" id="trialReset">Kosongkan hasil &amp; referensi</button><button class="btn" data-jump="calibration">Koreksi ukuran volume</button></div><p class="small">Hasil tersimpan bersama proyek dan dibandingkan dengan desain aktif. Ekspor sebelum mengubah desain.</p>'
   );
   $('trialCSV').onclick = () =>
     download(
@@ -3980,7 +3916,7 @@ function lab4() {
 }
 const liters = (v) => fmt(v, 2) + ' L';
 const cm = (v) => fmt(v, 2) + ' cm';
-const beltName = (s) => ({ none: 'Tanpa sabuk', web: 'Webbing', padded: 'Sabuk busa' })[s.hip];
+const beltName = (s) => ({ none: 'Tanpa sabuk', web: 'Tali pita', padded: 'Sabuk busa' })[s.hip];
 const frameName = (s) =>
   ({
     none: 'Tanpa rangka',
@@ -3991,7 +3927,7 @@ const frameName = (s) =>
   })[s.frame];
 const lifterText = (s, d) =>
   d.lifterActive ? fmt(d.lifterAngle, 1) + '°' : s.lifter ? 'Ditangguhkan' : 'Nonaktif';
-const labelMain = (d) => (d.closureValid ? 'Utama · 3 gulungan' : 'Utama · collar kurang');
+const labelMain = (d) => (d.closureValid ? 'Isi utama, mulut digulung 3×' : 'Utama · kain mulut kurang');
 
 // P03 dari garis jahit. Rasio gambar mengikuti pola jadi tanpa kampuh dan collar.
 function taperText(delta) {
@@ -4079,13 +4015,13 @@ function sideProfile(d) {
 
 const formulaButton = '<button class="btn formula-btn" data-formula="1">Lihat rumus &amp; hasil</button>';
 const closedValue = (d, total = false) =>
-  d.closureValid ? liters(total ? d.closedTotal : d.closedMain) : 'Cek collar';
+  d.closureValid ? liters(total ? d.closedTotal : d.closedMain) : 'Cek kain mulut';
 const previewValue = (d, total = false) =>
   d.activeClosureValid ? liters(total ? d.activeTotal : d.activeMain) : 'Kain kurang';
 
 function shapeOverview(s, d) {
   const range = d.capacityRange;
-  const fixed = s.mode === 'target' && !s.shortFit;
+  const fixed = false;
   const delta = d.achieved - s.target;
   return (
     '<div class="profile-row">' +
@@ -4098,7 +4034,7 @@ function shapeOverview(s, d) {
     cm(d.w) +
     '. Tinggi badan ' +
     cm(d.h) +
-    ' tanpa collar.</p>' +
+    ' tanpa kain mulut.</p>' +
     '<p>' +
     (Math.abs(d.taper) < 1e-6
       ? 'Kedua sisi tegak.'
@@ -4108,12 +4044,12 @@ function shapeOverview(s, d) {
     '</p></div></div>' +
     (range && d.closureValid
       ? '<div class="range-text"><b>' +
-        (s.volumeMode === 'total' ? 'Total dengan saku · estimasi' : 'Utama · 3 gulungan') +
+        (s.volumeMode === 'total' ? 'Total dengan saku · perkiraan' : 'Isi utama, mulut digulung 3×') +
         '</b>' +
         '<span>' +
         liters(d.achieved) +
         '</span><small>Rentang ' +
-        (fixed ? 'penampang tetap' : 'profil ini') +
+        (fixed ? 'bentuk badan tetap' : 'profil ini') +
         ' ' +
         fmt(range[0], 2) +
         '–' +
@@ -4136,7 +4072,7 @@ function shapeOverview(s, d) {
         cm(d.rollConsumption) +
         '. Tambahkan ' +
         cm(d.rollConsumption - s.collar) +
-        ' pada collar.<button class="btn wide" data-adjust="collar">Ubah collar jadi ' +
+        ' pada kain mulut.<button class="btn wide" data-adjust="collar">Ubah kain mulut jadi ' +
         cm(upTenth(d.rollConsumption)) +
         '</button></div>'
       : '') +
@@ -4181,8 +4117,8 @@ function formulaSheet(s, d) {
     esc(result) +
     '</strong></div>';
   const row = (label, expression, amount) => lineItem(label, expression, v(amount));
-  const main = d.closureValid ? v(d.closedMain) : 'Cek collar';
-  const total = d.closureValid ? v(d.closedTotal) : 'Cek collar';
+  const main = d.closureValid ? v(d.closedMain) : 'Cek kain mulut';
+  const total = d.closureValid ? v(d.closedTotal) : 'Cek kain mulut';
   let html =
     '<div class="calc-head">' +
     sideProfile(d) +
@@ -4193,35 +4129,36 @@ function formulaSheet(s, d) {
     taperText(d.taper) +
     '</h3><p>Lebar tetap ' +
     cm(d.w) +
-    '. Penampang samping mengikuti garis jahit P03.</p>' +
+    '. Bentuk badan samping mengikuti garis jahit P03.</p>' +
     '<p>Ukuran dalam cm. Satu liter setara dengan 1.000 cm³. Hasil memakai presisi penuh sebelum pembulatan.</p></div></div>' +
     collarFormula(s, d, lineItem) +
     lineItem('Selisih kedalaman P03', a + ' − ' + b + ' · atas dikurangi alas', m(d.taper)) +
     lineItem('Kedalaman rata-rata', '(' + a + ' + ' + b + ') ÷ 2', m((d.dt + d.db) / 2)) +
     '<h3>01 &nbsp; Ruang utama</h3>' +
-    row('Badan tanpa collar', w + ' × ((' + a + ' + ' + b + ') ÷ 2) × ' + h + ' ÷ 1.000', d.mainBodyVolume) +
+    row('Badan tanpa kain mulut', w + ' × ((' + a + ' + ' + b + ') ÷ 2) × ' + h + ' ÷ 1.000', d.mainBodyVolume) +
     lineItem('Kain untuk 3 gulungan', '3 × ' + f(s.rollPitch), cm(d.rollConsumption)) +
     lineItem(
-      'Sisa collar',
+      'Sisa kain mulut',
       c + ' − ' + f(d.rollConsumption),
       d.closureValid ? cm(d.collarUseful) : 'Kurang ' + cm(d.rollConsumption - s.collar)
     ) +
     (d.closureValid
       ? row(
-          'Tambahan collar tergulung',
+          'Tambahan kain mulut tergulung',
           w + ' × ' + a + ' × ' + f(d.collarUseful) + ' × ' + f(s.collarFill) + ' ÷ 1.000',
           d.collarRolledVolume
         )
       : '') +
-    lineItem('Utama tertutup', 'Badan + sisa collar setelah 3 gulungan', main, true) +
-    row('Tambahan collar terbuka', w + ' × ' + a + ' × ' + c + ' × ' + f(s.collarFill) + ' ÷ 1.000', d.collarUnrolledVolume) +
-    row('Utama terbuka maksimum', 'Badan + seluruh collar terbuka', d.unrolledMain) +
+    lineItem('Utama tertutup', 'Badan + sisa kain mulut setelah 3 gulungan', main, true) +
+    row('Seluruh kain mulut saat dibuka', w + ' × ' + a + ' × ' + c + ' × ' + f(s.collarFill) + ' ÷ 1.000', d.collarUnrolledVolume) +
+    row('Isi utama, mulut dibuka penuh', 'Badan + seluruh kain mulut terbuka', d.unrolledMain) +
+    (d.closureValid ? row('Tambahan jika gulungan dibuka', 'Terbuka maksimum − tertutup', d.unrolledMain - d.closedMain) : '') +
     lineItem(
       'Simulasi · ' + s.rolls + ' gulungan',
-      'Badan + volume dari ' + cm(d.activeCollar) + ' sisa collar',
+      'Badan + volume dari ' + cm(d.activeCollar) + ' sisa kain mulut',
       previewValue(d)
     ) +
-    '<h3>02 &nbsp; Saku luar · estimasi</h3>' +
+    '<h3>02 &nbsp; Saku luar · perkiraan</h3>' +
     row(
       'Depan',
       s.front !== 'none'
@@ -4248,7 +4185,7 @@ function formulaSheet(s, d) {
     ) +
     (s.bottom ? row('Bawah', w + ' × ' + b + ' × ' + f(s.bottomDepth) + ' × 0,5 ÷ 1.000', d.pv.bottom) : '') +
     row('Jumlah saku luar', 'Depan + kedua sisi' + (s.bottom ? ' + bawah' : ''), d.externalPocketVolume) +
-    lineItem('Total tertutup · estimasi', 'Ruang utama tertutup + saku luar', total, true) +
+    lineItem('Total tertutup · perkiraan', 'Ruang utama tertutup + saku luar', total, true) +
     (s.side
       ? '<p>Lebar mulut saku sisi ' +
         m(d.sideTopW) +
@@ -4257,7 +4194,7 @@ function formulaSheet(s, d) {
         ' dari alas.</p>'
       : '') +
     (isPleated(s)
-      ? '<div class="notice warn">Wajib buat sampel lipatan dan uji panjang tepi setelah gathering. Periksa volume dengan isi nyata.</div>'
+      ? '<div class="notice warn">Wajib buat sampel lipatan dan uji panjang tepi setelah dikerut. Periksa volume dengan isi nyata.</div>'
       : '') +
     '<h3>03 &nbsp; Kecocokan dengan tubuh</h3>' +
     lineItem(
@@ -4276,13 +4213,13 @@ function formulaSheet(s, d) {
       fmt(d.aspectRatio, 2)
     ) +
     lineItem(
-      'Batas kedalaman atas / alas',
-      'Berdasarkan torso, lebar dan rangka',
+      'Acuan kedalaman atas / alas',
+      'Berdasarkan panjang punggung, lebar dan rangka',
       fmt(d.depthCap.top, 2) + ' / ' + cm(d.depthCap.base)
     ) +
     lineItem(
       'Tinggi minimum panel',
-      'Torso ' +
+      'Panjang punggung ' +
         cm(s.torso) +
         ' + pinggul ' +
         cm(s.hipAnchor) +
@@ -4310,14 +4247,14 @@ function formulaSheet(s, d) {
             ' ÷ ' +
             h +
             ' · minimum 4 cm'
-        : 'Tinggikan panel atau ukur ulang torso',
+        : 'Tinggikan panel atau ukur ulang panjang punggung',
       d.validAnchor ? m(d.anchorY) : 'Belum muat',
       true
     );
   if (s.collarMode === 'integrated' && d.validAnchor)
     html += lineItem(
       'Pangkal dari tepi potong atas P01',
-      'Kelim ' + f(s.rollHem) + ' + collar ' + c + ' + jarak dari batas badan ' + f(d.anchorY),
+      'Kelim ' + f(s.rollHem) + ' + kain mulut ' + c + ' + jarak dari batas badan ' + f(d.anchorY),
       m(s.rollHem + s.collar + d.anchorY)
     );
   if (s.strap === 's')
@@ -4342,7 +4279,7 @@ function formulaSheet(s, d) {
     );
   html +=
     lineItem(
-      'Load lifter',
+      'Tali penarik atas',
       d.lifterActive
         ? 'atan2(' + f(d.lifterRise) + ', ' + f(d.lifterRun) + ') · kenaikan dan jarak horizontal'
         : !framed(s)
@@ -4369,7 +4306,7 @@ function formulaSheet(s, d) {
 
 function quickProfile(s, useStay) {
   // Kedua preset memakai ukuran tubuh pengguna aktif dan basis liter yang sama.
-  const w = clamp(Math.round(s.shoulder * 0.775 * 2) / 2, 18, 42);
+  const w = clamp(Math.round(s.shoulder * 0.775 * 2) / 2, ...NUM.w);
   const model = useStay ? 'minimalist' : 'custom',
     base = PRESETS[model];
   Object.assign(s, {
@@ -4438,20 +4375,29 @@ function quickButtons() {
     })
     .join('');
 }
+function fitAdvice(s) {
+  if (s.mode !== 'target') return '';
+  const p = sizePack(s, fitLimits(s));
+  return (
+    '<div class="notice"><strong>Saran bentuk dan dimensi</strong><br>Untuk ' + liters(s.target) + ': lebar ' + cm(p.w) +
+    ', tinggi ' + cm(p.h) + ', kedalaman atas ' + cm(p.dt) + ', alas ' + cm(p.db) +
+    '.<br><small>Hanya saran, bukan batas. Ubah lewat mode Eksperimen bila perlu.</small></div>'
+  );
+}
 function sizingForm(home = false) {
   const s = state,
-    auto = s.mode === 'target' && s.shortFit;
+    auto = s.mode === 'target';
   let form =
     constructionControls(s, D) +
     select('mode', 'Cara menentukan ukuran', [
       ['target', 'Berdasarkan target liter'],
-      ['manual', 'Atur dimensi sendiri']
+      ['manual', 'Eksperimen: atur ukuran sendiri']
     ]);
   if (s.mode === 'target') {
     form +=
       select('volumeMode', 'Dasar target', [
-        ['main', 'Ruang utama · 3 gulungan'],
-        ['total', 'Total dengan saku · estimasi']
+        ['main', 'Ruang utama, mulut digulung 3×'],
+        ['total', 'Total dengan saku · perkiraan']
       ]) +
       nfield('target', 'Target kapasitas (L)', 0.1) +
       (home
@@ -4470,15 +4416,11 @@ function sizingForm(home = false) {
             .join('') +
           '</div>'
         : '') +
-      check('shortFit', 'Sesuaikan penampang dengan torso dan lebar bahu') +
-      check('experiment', 'Mode eksperimen: target liter boleh melewati batas profil tubuh') +
-      (s.experiment
-        ? '<div class="notice warn">Mode eksperimen aktif. Ukuran bisa di luar panduan tubuh; periksa peringatan dan buat sampel sebelum memotong kain.</div>'
-        : '');
-  } else form += nfield('h', 'Tinggi badan tas tanpa collar (cm)', 0.1);
-  form += nfield('w', auto ? 'Lebar pilihan (cm)' : 'Lebar (cm)', 0.1) + profileControls(s, D);
-  if (s.mode === 'target' && !auto && !s.experiment)
-    form += '<p class="small">Penampang dikunci. Tinggi tetap mengikuti ruang jahit dan batas profil.</p>';
+      check('shortFit', 'Sesuaikan bentuk badan dengan panjang punggung dan lebar bahu') +
+      (s.shortFit ? fitAdvice(s) : '<p class="small">Tinggi, lebar, dan kedalaman mengikuti proporsi seimbang, tanpa data tubuh.</p>');
+  } else form += nfield('h', 'Tinggi badan tas tanpa kain mulut (cm)', 0.1);
+  if (!auto) form += nfield('w', 'Lebar (cm)', 0.1);
+  form += profileControls(s, D);
   form += nfield(
     'rollPitch',
     'Kain per gulungan (cm)',
@@ -4486,33 +4428,34 @@ function sizingForm(home = false) {
     'Ukur pada sampel. Tiga gulungan memakai ' + cm(3 * s.rollPitch) + '.'
   );
   form += shapeOverview(s, D);
-  if ((!D.validAnchor || D.h + FIT.eps < D.limits.minH) && D.limits.minH <= 80)
+  if ((!D.validAnchor || D.h + FIT.eps < D.limits.minH) && D.limits.minH <= NUM.h[1])
     form +=
       '<button class="btn primary wide" data-adjust="height">Naikkan badan ke ' +
-      cm(Math.min(80, D.suggestedHeight)) +
+      cm(Math.min(NUM.h[1], D.suggestedHeight)) +
       '</button>';
   if (!auto)
-    form += '<button class="btn wide" data-adjust="auto">Hitung ulang ukuran dengan batas profil</button>';
+    form += '<button class="btn wide" data-adjust="auto">Hitung ulang ukuran dari target liter</button>';
 
   return form;
 }
 
 function volumeRows(d) {
   return [
-    ['Badan tanpa collar', liters(d.mainBodyVolume)],
-    ['Tambahan collar · 3 gulungan', d.closureValid ? liters(d.collarRolledVolume) : 'Kain kurang'],
+    ['Badan tanpa kain mulut', liters(d.mainBodyVolume)],
+    ['Sisa kain mulut setelah 3 gulungan', d.closureValid ? liters(d.collarRolledVolume) : 'Kain kurang'],
     [labelMain(d), closedValue(d)],
-    ['Tambahan collar terbuka', liters(d.collarUnrolledVolume)],
-    ['Utama terbuka maksimum', liters(d.unrolledMain)],
-    ['Saku depan · estimasi', liters(d.pv.front)],
-    ['Saku samping × 2 · estimasi', liters(d.pv.side)],
-    ...(d.pv.bottom ? [['Saku bawah · estimasi', liters(d.pv.bottom)]] : []),
-    ['Semua saku luar · estimasi', liters(d.externalPocketVolume)],
-    ['Total 3 gulungan + saku · estimasi', closedValue(d, true)],
+    ['Seluruh kain mulut saat dibuka', liters(d.collarUnrolledVolume)],
+    ['Isi utama, mulut dibuka penuh', liters(d.unrolledMain)],
+    ['Tambahan jika gulungan dibuka', d.closureValid ? liters(d.unrolledMain - d.closedMain) : 'Kain kurang'],
+    ['Saku depan · perkiraan', liters(d.pv.front)],
+    ['Saku samping × 2 · perkiraan', liters(d.pv.side)],
+    ...(d.pv.bottom ? [['Saku bawah · perkiraan', liters(d.pv.bottom)]] : []),
+    ['Semua saku luar · perkiraan', liters(d.externalPocketVolume)],
+    ['Total 3 gulungan + saku · perkiraan', closedValue(d, true)],
     ...(d.cal.active
       ? [
-          ['Utama terkoreksi · estimasi', liters(d.cal.adjusted)],
-          ['Terkoreksi + saku · estimasi', liters(d.cal.total)]
+          ['Utama terkoreksi · perkiraan', liters(d.cal.adjusted)],
+          ['Terkoreksi + saku · perkiraan', liters(d.cal.total)]
         ]
       : [])
   ];
@@ -4529,20 +4472,20 @@ function volumeReport(s, d) {
   const slice = (v, tag) => '<span class="' + tag + '" style="width:' + (100 * v) / total + '%"></span>';
   return (
     '<div class="row between"><h2>Rincian kapasitas</h2><span class="tag">' +
-    (d.closureValid ? '3 gulungan' : 'Cek collar') +
+    (d.closureValid ? '3 gulungan' : 'Cek kain mulut') +
     '</span></div>' +
     '<div class="volbar" aria-hidden="true">' +
     slice(d.mainBodyVolume, 'body-fill') +
     slice(d.collarRolledVolume, 'roll-fill') +
     slice(d.externalPocketVolume, 'pocket-fill') +
     '</div>' +
-    '<div class="bar-key"><span>Badan</span><span>Sisa collar</span><span>Saku</span></div>' +
+    '<div class="bar-key"><span>Badan</span><span>Sisa kain mulut</span><span>Saku</span></div>' +
     dataRows(volumeRows(d)) +
-    '<p class="small">Sisa collar ' +
+    '<p class="small">Sisa kain mulut ' +
     cm(d.collarUseful) +
     ' dari ' +
     cm(s.collar) +
-    '. Collar terbuka menggantikan sisa collar dalam hitungan maksimum. Ruang ini belum dapat ditutup tiga gulungan.</p>' +
+    '. Kain mulut terbuka menggantikan sisa kain mulut dalam hitungan maksimum. Ruang ini belum dapat ditutup tiga gulungan.</p>' +
     '<p class="small">Saku depan dan samping memakai faktor isi 65%, saku bawah 50%. Nilai sebenarnya perlu uji isi dan lipatan.</p>'
   );
 }
@@ -4556,17 +4499,17 @@ function fittingRows(s, d) {
     ...(d.validAnchor && s.collarMode === 'integrated'
       ? [['Pangkal dari tepi potong atas P01', cm(s.rollHem + s.collar + d.anchorY)]]
       : []),
-    ['Batas kedalaman atas / alas', fmt(d.depthCap.top, 2) + ' / ' + cm(d.depthCap.base)],
+    ['Acuan kedalaman atas / alas', fmt(d.depthCap.top, 2) + ' / ' + cm(d.depthCap.base)],
     ['Tali bahu · lebar jadi', cm(s.strapW)],
     ...(s.strap === 's' ? [['Amplitudo kurva S', cm(d.profile.curve * s.strapW)]] : []),
     ...(internal(s) ? [['Panjang stay', cm(d.frameLength)]] : []),
-    ['Load lifter', lifterText(s, d)]
+    ['Tali penarik atas', lifterText(s, d)]
   ];
 }
 function fittingReport(s, d) {
   const l = d.limits;
   return (
-    '<div class="row between"><h2>Kecocokan ukuran</h2><span class="tag">Torso ' +
+    '<div class="row between"><h2>Kecocokan ukuran</h2><span class="tag">Panjang punggung ' +
     cm(s.torso) +
     '</span></div>' +
     dataRows(fittingRows(s, d)) +
@@ -4608,7 +4551,7 @@ function harnessGuide(s, d) {
       : '') +
     (framed(s)
       ? 'Uji jalur beban dari rangka ke sabuk busa.'
-      : 'Pilih sabuk webbing untuk menstabilkan tas.') +
+      : 'Pilih sabuk tali pita untuk menstabilkan tas.') +
     '</div>' +
     (s.strap === 's' && s.strapW !== p.width
       ? '<button class="btn" data-adjust="strap">Terapkan lebar ' + cm(p.width) + '</button>'
@@ -4621,11 +4564,11 @@ function harnessGuide(s, d) {
   );
 }
 function lifterControls(s, d) {
-  let html = '<h3>Load lifter</h3>';
+  let html = '<h3>Tali penarik atas</h3>';
   if (!framed(s))
     return (
       html +
-      (s.lifter ? '<button class="btn" data-adjust="disable">Hapus permintaan load lifter</button>' : '') +
+      (s.lifter ? '<button class="btn" data-adjust="disable">Hapus permintaan tali penarik atas</button>' : '') +
       '<p class="small">Nonaktif tanpa rangka struktural. Sit-pad hanya memberi bantalan. Tarikan atas tidak efektif untuk transfer beban.</p>'
     );
   html += check('lifter', 'Gunakan tali penarik beban atas');
@@ -4643,7 +4586,7 @@ function lifterControls(s, d) {
       ['Sudut dari horizontal', lifterText(s, d)]
     ]) +
     '<p class="small">Acuan fitting sekitar 45°. Pada sudut itu kenaikan sama dengan jarak horizontal. Verifikasi posisi pada tubuh dengan isi bertahap.</p>' +
-    (!d.lifterActive && internal(s) && d.suggestedHeight <= 80
+    (!d.lifterActive && internal(s) && d.suggestedHeight <= NUM.h[1]
       ? '<button class="btn" data-adjust="frame">Sesuaikan tinggi dan panjang stay</button>'
       : '')
   );
@@ -4703,21 +4646,21 @@ function constructionControls(s, d) {
   const mat = dual
     ? `<div class="material44">
    <div class="sample44"><i style="background:${s.color}"></i><span>Bodi · ${esc(s.materials.body.name)} · ${fmt(s.materials.body.gsm)} g/m²</span></div>
-   ${materialInput('collar', m, 'name', 'Kain collar P05')}
-   ${grid(materialInput('collar', m, 'gsm', 'Berat (g/m²)', 1, 1, 2000), color('collarColor', 'Warna collar'))}
+   ${materialInput('collar', m, 'name', 'Kain mulut P05')}
+   ${grid(materialInput('collar', m, 'gsm', 'Berat (g/m²)', 1, 1, 2000), color('collarColor', 'Warna kain mulut'))}
    <button class="btn" data-roll44="collar">Atur rol &amp; harga kain</button></div>`
     : '';
-  return `<div class="setup44"><h3>Bodi dan collar</h3>
+  return `<div class="setup44"><h3>Bodi dan kain mulut</h3>
   <div class="options44" role="group" aria-label="Konstruksi bodi dan collar">
   ${choice('integrated', 'Menyatu', '1 bahan')}${choice('separate', 'Terpisah', '1 bahan')}${choice('dual', 'Terpisah', '2 bahan')}
   </div><p class="small">${unit}</p>${mat}
-  ${grid(nfield('collar', 'Tinggi collar jadi (cm)', 0.1), nfield('rollHem', 'Kelim mulut (cm)', 0.1), nfield('collarFill', 'Faktor isi collar', 0.05, '0,5 = menyempit sampai pipih. 1 = terisi penuh.'))}
+  ${grid(nfield('collar', 'Tinggi kain mulut jadi (cm)', 0.1), nfield('rollHem', 'Kelim mulut (cm)', 0.1), nfield('collarFill', 'Faktor isi kain mulut', 0.05, '0,5 = menyempit sampai pipih. 1 = terisi penuh.'))}
   <div class="dim44"><span>${joined ? 'Tinggi potong P01' : 'Ukuran potong P05'}</span><b>${joined ? cm(d.pieces.find((p) => p.id === 'P01').h) : fmt(d.perim + 2 * s.sa, 2) + ' × ' + cm(s.collar + s.rollHem + s.sa)}</b></div></div>`;
 }
 function profileControls(s, d) {
   const gap = num(s.dt - s.db, 4),
     kind = shapeId(gap, s.flatBack),
-    auto = s.mode === 'target' && s.shortFit;
+    auto = s.mode === 'target';
   const card = (k, title, sub) =>
     `<button type="button" class="btn" data-shape="${k}" aria-label="${shapeNames[k]}" aria-pressed="${kind === k}">${shapeSketch(k, gap < 0)}<b>${title}</b><small>${sub}</small></button>`;
   let opts = '';
@@ -4745,7 +4688,7 @@ function collarFormula(s, d, lineItem) {
     return lineItem(
       'Tinggi potong ' + id,
       fmt(length, 4) +
-        ' + collar ' +
+        ' + kain mulut ' +
         fmt(s.collar) +
         ' + kelim ' +
         fmt(s.rollHem) +
@@ -4756,7 +4699,7 @@ function collarFormula(s, d, lineItem) {
   };
   return (
     '<h3>Konstruksi dan pola</h3>' +
-    lineItem('Bodi dan collar', modeNames[s.collarMode], s.collarMode === 'integrated' ? 'P01–P03' : 'P05') +
+    lineItem('Bodi dan kain mulut', modeNames[s.collarMode], s.collarMode === 'integrated' ? 'P01–P03' : 'P05') +
     lineItem('Profil samping', shapeNames[d.shape], taperText(d.taper)) +
     lineItem('Keliling mulut', '2 × (' + fmt(d.w, 4) + ' + ' + fmt(d.dt, 4) + ')', cm(d.perim)) +
     (s.collarMode === 'integrated'
@@ -4940,7 +4883,7 @@ function loadUI(s, d) {
     (s.useItems
       ? itemList(s, d)
       : grid(nfield('load', 'Isi tas (kg)', 0.5), nfield('loadArm', 'Dari punggung (cm)', 0.5)) +
-        nfield('loadY', 'Di atas pinggul (% torso)', 1, '0% di garis pinggul dan 100% di pangkal leher.')) +
+        nfield('loadY', 'Di atas pinggul (% panjang punggung)', 1, '0% di garis pinggul dan 100% di pangkal leher.')) +
     '<div class="notice">Berat bersama tas ' +
     fmt(d.stress.total, 3) +
     ' kg. Momen hanya menghitung isi. Dekatkan barang berat ke punggung dan seimbangkan kedua sisi.</div>' +
@@ -4975,7 +4918,7 @@ function stressUI(s, d) {
  ${a.active ? nfield('hipShare', 'Beban vertikal ke sabuk (%)', 5, 'Awalnya 0%. Isi sesuai hasil ukur.') : '<p class="small">Transfer ke sabuk dihitung 0%. Pilihan pembagian memerlukan rangka yang muat dan sabuk busa.</p>'}
  ${grid(nfield('rightShare', 'Porsi bahu kanan (%)', 5), nfield('pullAngle', 'Sudut dari vertikal (°)', 1), nfield('stepFactor', 'Faktor gerak (×)', 0.1), nfield('seamRun', 'Panjang satu baris (cm)', 0.1), nfield('seamRows', 'Baris jahitan aktif'), nfield('stitch', 'Jarak tusuk (mm)', 0.1))}
  <p class="small">Porsi bahu kiri ${fmt(100 - s.rightShare)}%. Atur pembagian bahu berdasarkan pengukuran. Posisi barang saja belum menentukan pembagian ini. Faktor 1 berarti diam. Panjang efektif per pangkal ${cm(a.length)}. Asumsi pembagian beban merata di setiap baris dan tusuk.</p>
- <div class="notice warn">Model sederhana ini mengabaikan gesekan, tarikan bawah, load lifter, dan konsentrasi tegangan. Kekuatan kain, benang, penguat, serta kapasitas putus harus diuji pada sampel.</div>
+ <div class="notice warn">Model sederhana ini mengabaikan gesekan, tarikan bawah, tali penarik atas, dan konsentrasi tegangan. Kekuatan kain, benang, penguat, serta kapasitas putus harus diuji pada sampel.</div>
  <div class="row">${jumpButton('physics', 'Ubah isi tas')}${formulaButton}</div>`;
 }
 function calibrationUI(s, d) {
@@ -4983,7 +4926,7 @@ function calibrationUI(s, d) {
     c = s.sample,
     v = s.testLitres;
   let html =
-    '<h2>Kalibrasi volume</h2><p class="small">Ukur ruang utama prototipe dengan tiga gulungan. Gunakan bahan pengisi yang volumenya diketahui. Kosongkan saku luar.</p>';
+    '<h2>Koreksi ukuran volume</h2><p class="small">Ukur ruang utama prototipe dengan tiga gulungan. Gunakan bahan pengisi yang volumenya diketahui. Kosongkan saku luar.</p>';
   html +=
     '<div class="metrics">' +
     metric('Geometri utama', closedValue(d)) +
@@ -5015,7 +4958,7 @@ function calibrationUI(s, d) {
     ]);
     if (!a.compatible)
       html +=
-        '<div class="notice warn">Referensi dijeda karena model, profil, rangka, bahan, atau collar berbeda.</div>';
+        '<div class="notice warn">Referensi dijeda karena model, profil, rangka, bahan, atau kain mulut berbeda.</div>';
     if (a.active) {
       html +=
         nfield('wantedUsable', 'Target aktual ruang utama (L)', 0.1) +
@@ -5048,7 +4991,7 @@ function calibrationUI(s, d) {
 function extraFormulas(s, d, lineItem) {
   const a = d.stress,
     c = d.cargo;
-  let out = '<h3>04 &nbsp; Beban dan kalibrasi</h3>';
+  let out = '<h3>04 &nbsp; Beban dan koreksi ukuran</h3>';
   if (s.useItems && c.mass)
     out +=
       lineItem(
@@ -5090,7 +5033,7 @@ function extraFormulas(s, d, lineItem) {
       );
   if (d.cal.active)
     out += lineItem(
-      'Estimasi utama terkoreksi',
+      'Perkiraan utama terkoreksi',
       fmt(d.closedMain, 4) + ' × (' + fmt(s.sample.actual, 4) + ' ÷ ' + fmt(s.sample.nominal, 4) + ')',
       liters(d.cal.adjusted)
     );
@@ -5119,15 +5062,18 @@ function adjustDesign(action) {
       mode: 'target',
       ...(state.mode === 'manual' ? { target: clamp(num(D.achieved, 2), ...NUM.target) } : {})
     });
-  if (action === 'height' || action === 'frame')
+  if (action === 'height' || action === 'frame') {
+    const h = Math.min(NUM.h[1], Math.max(D.h, D.suggestedHeight)),
+      p = keepVolume(state, D, h, state.mode === 'target' ? state.target : D.achieved);
     Object.assign(state, {
       mode: 'manual',
-      h: Math.min(80, Math.max(D.h, D.suggestedHeight)),
-      w: D.w,
-      dt: D.dt,
-      db: D.db,
+      h,
+      w: num(p.w, 4),
+      dt: num(p.dt, 4),
+      db: num(p.db, 4),
       ...(action === 'frame' ? { autoFrame: true } : {})
     });
+  }
   changed();
 }
 function applyModel(k) {
@@ -5137,10 +5083,10 @@ function applyModel(k) {
   Object.assign(state, {
     model: k,
     hipShare: 0,
-    w: clamp(Math.round(0.775 * state.shoulder * 2) / 2, 18, 42),
+    w: clamp(Math.round(0.775 * state.shoulder * 2) / 2, ...NUM.w),
     // Pertahankan bentuk dan konstruksi saat mengganti model.
     collar:
-      state.mode === 'target' && state.shortFit
+      state.mode === 'target'
         ? Math.max(framed(p) ? 12 : 13, 3 * state.rollPitch)
         : p.collar,
     frame: p.frame,
@@ -5300,11 +5246,11 @@ function solve(s = state) {
         ],
         note:
           (opt.note || '') +
-          ' Collar menyatu. Batas badan hanya tanda acuan. Jangan potong di garis ini. Kelim mulut ' +
+          ' Kain mulut menyatu. Batas badan hanya tanda acuan. Jangan potong di garis ini. Kelim mulut ' +
           cm(s.rollHem) +
           '.'
       };
-      name += ' + collar';
+      name += ' + kain mulut';
     }
     let cut =
       opt.cut ||
@@ -5484,7 +5430,7 @@ function solve(s = state) {
       [perim + s.sa, s.collar + s.sa],
       [-s.sa, s.collar + s.sa]
     ];
-    add('P05', 'Collar roll-top', collarMaterial(s), colPoly, {
+    add('P05', 'Kain mulut gulung', collarMaterial(s), colPoly, {
       cut: colCut,
       marks: colMarks,
       note:
@@ -5518,7 +5464,7 @@ function solve(s = state) {
           fmt(extra / 4, 2) +
           ' cm), sematkan lalu jahit tahan. Total kain terambil ' +
           fmt(extra) +
-          ' cm. Buat sampel lipatan. Uji panjang mulut setelah gathering hingga ' +
+          ' cm. Buat sampel lipatan. Uji panjang mulut setelah dikerut hingga ' +
           fmt(top, 2) +
           ' cm dan alas hingga ' +
           fmt(bottom, 2) +
@@ -5560,7 +5506,7 @@ function solve(s = state) {
     add('P09' + suffix, 'Tali bahu luar ' + sideName, 'strap', pp, {
       marks: stm,
       mirrored: mirror,
-      note: 'Pasang webbing dan penguat; pola sisi ini berbeda dari pasangannya.'
+      note: 'Pasang tali pita dan penguat; pola sisi ini berbeda dari pasangannya.'
     });
     add('P10' + suffix, 'Tali bahu dalam ' + sideName, 'lining', pp, {
       mirrored: mirror,
@@ -5604,7 +5550,7 @@ function solve(s = state) {
     add('P16', 'Penguat anchor bawah', 'reinforce', rect(7, 8), { qty: 2 });
     if (s.hip !== 'none') add('P17', 'Penguat sabuk pinggang', 'reinforce', rect(Math.min(w - 2, 22), 10));
     if (lifterActive)
-      add('P18', 'Penguat load lifter', 'reinforce', rect(4, 4), {
+      add('P18', 'Penguat tali penarik atas', 'reinforce', rect(4, 4), {
         qty: 2,
         sa: 0,
         note: 'Tanpa kampuh. Pusatkan di ujung atas P19 pada P01. Hubungkan ke rangka dan uji jalur beban.'
@@ -5618,13 +5564,13 @@ function solve(s = state) {
       for (const x of [1, arc.meshW - 1]) mm.push(mk([x - 0.5, y], [x + 0.5, y], 'Titik pita tegangan'));
     for (const y of [arc.meshH * 0.25, arc.meshH * 0.75])
       for (const x of [0, arc.meshW]) mm.push(mk([x, y - 1], [x, y + 1], 'Binding tepi'));
-    add('A01', 'Panel mesh ventilasi', 'arcMesh', mp, {
+    add('A01', 'Panel jaring ventilasi', 'arcMesh', mp, {
       sa: s.hem,
       marks: mm,
       note:
         'Kelim seluruh tepi ' +
         fmt(s.hem) +
-        ' cm. Bentuk jadi sesuai chord; pasang pita perimeter dan pengencang pada batang atas/bawah. Gunakan mesh rendah mulur yang sudah diuji.'
+        ' cm. Bentuk jadi sesuai chord; pasang pita perimeter dan pengencang pada batang atas/bawah. Gunakan jaring rendah mulur yang sudah diuji.'
     });
     add('A02', 'Penguat dudukan rail ke badan', 'reinforce', rect(Math.max(5, s.arcDiameter / 10 + 4), 8), {
       qty: 6,
@@ -5636,14 +5582,14 @@ function solve(s = state) {
     });
     add('A04', 'Penguat pengikat bahu pada batang', 'reinforce', rect(s.strapW + 3, 9), {
       qty: 2,
-      note: 'Buat contoh adaptor ke batang bahu. Jangan jahit tali ke mesh.'
+      note: 'Buat contoh adaptor ke batang bahu. Jangan jahit tali ke jaring.'
     });
     add('A05', 'Penguat pengikat bawah tali bahu', 'reinforce', rect(7, 8), { qty: 2 });
     if (s.hip !== 'none')
       add('A06', 'Pelapis adaptor sabuk ke batang bawah', 'reinforce', rect(Math.min(arc.span, 22), 10), {
         note: 'Pelapis adaptor prototipe; sambungan mekanis sabuk ke batang bawah wajib diuji.'
       });
-    if (lifterActive) add('A07', 'Penguat adaptor load lifter', 'reinforce', rect(6, 8), { qty: 2 });
+    if (lifterActive) add('A07', 'Penguat adaptor tali penarik atas', 'reinforce', rect(6, 8), { qty: 2 });
   }
   if (internal(s))
     add('P19', 'Selongsong rangka internal', 'reinforce', rect(s.frameWidth * 2 + 1, frameLength + 3), {
@@ -5674,7 +5620,7 @@ function solve(s = state) {
     ck('Alas ↔ samping ' + label, edge('P04', base), edge(id, 2));
     if (s.side) {
       const pocketId = 'P07' + id.slice(-1);
-      ck('Saku ' + label + ' · target mulut setelah gathering', sideTopW, edge(pocketId, 0) - s.sideExtra);
+      ck('Saku ' + label + ' · target mulut setelah dikerut', sideTopW, edge(pocketId, 0) - s.sideExtra);
       ck('Saku ' + label + ' ↔ sisi miring', (edge(id, 3) * sh) / h, edge(pocketId, 3));
       if (s.flatBack) ck('Saku ' + label + ' ↔ tepi depan', (edge(id, 1) * sh) / h, edge(pocketId, 1));
       ck('Saku ' + label + ' setelah lipatan ↔ alas', edge(id, 2), edge(pocketId, 2) - s.sideExtra);
@@ -5689,16 +5635,16 @@ function solve(s = state) {
     ck('Keliling mulut ↔ batas badan', mouth, bodyPerimeter);
     for (const p of loop) {
       const q = p.sew;
-      ck(p.id + ' · tinggi collar kiri', len(q[5], q[0]), s.collar);
-      ck(p.id + ' · tinggi collar kanan', len(q[1], q[2]), s.collar);
+      ck(p.id + ' · tinggi kain mulut kiri', len(q[5], q[0]), s.collar);
+      ck(p.id + ' · tinggi kain mulut kanan', len(q[1], q[2]), s.collar);
       ck(p.id + ' · mulut ↔ batas badan', len(q[0], q[1]), edge(p.id, 0));
     }
-  } else ck('Collar P05 ↔ keliling atas', edge('P05', 2), bodyPerimeter);
+  } else ck('Kain mulut P05 ↔ keliling atas', edge('P05', 2), bodyPerimeter);
   if (s.front !== 'none') {
     const fP = pieces.find((p) => p.id === 'P06');
     if (fP) {
       const fExtra = s.front === 'solid' ? Math.min(8, s.frontDepth * 2) : 0;
-      if (s.front === 'solid') ck('P06 · target mulut setelah gathering', w, edge('P06', 0) - fExtra);
+      if (s.front === 'solid') ck('P06 · target mulut setelah dikerut', w, edge('P06', 0) - fExtra);
       ck('Tinggi saku depan ↔ tanda P02', frontLen - frontY, len(fP.sew[0], fP.sew[3]));
       ck('Lebar dasar saku depan (dikurangi pleat)', w, len(fP.sew[2], fP.sew[3]) - fExtra);
     }
@@ -5730,7 +5676,7 @@ function solve(s = state) {
     if (arc.requested > h - FIT.arcTop + FIT.eps)
       warnings.push({
         level: 'error',
-        msg: 'Badan terlalu pendek untuk posisi pinggul, torso dan batang atas Arc. Tinggikan badan atau sesuaikan torso/offset batang atas.'
+        msg: 'Badan terlalu pendek untuk posisi pinggul, panjang punggung dan batang atas Arc. Tinggikan badan atau sesuaikan panjang punggung/offset batang atas.'
       });
     if (arc.span < 12 || s.arcInset < arc.radiusRod + 1)
       warnings.push({
@@ -5752,10 +5698,10 @@ function solve(s = state) {
     if (arc.gapLoaded <= 1)
       warnings.push({
         level: 'warn',
-        msg: 'Sisa gap geometris kecil setelah asumsi lendutan mesh; periksa kontak punggung saat tas berisi.'
+        msg: 'Sisa gap geometris kecil setelah asumsi lendutan jaring; periksa kontak punggung saat tas berisi.'
       });
     if (!s.lifter)
-      warnings.push({ level: 'warn', msg: 'Load lifter nonaktif: kontrol posisi atas tas terbatas.' });
+      warnings.push({ level: 'warn', msg: 'Tali penarik atas nonaktif: kontrol posisi atas tas terbatas.' });
     if (arc.sag < s.arcSag - 0.001)
       warnings.push({
         level: 'error',
@@ -5771,7 +5717,7 @@ function solve(s = state) {
   if (cargo.mass > 10 && s.frame === 'none')
     warnings.push({
       level: 'warn',
-      msg: 'Beban isi di atas 10 kg pada desain frameless: perlu uji beban dan kenyamanan; bukan batas aman yang terverifikasi.'
+      msg: 'Beban isi di atas 10 kg pada desain tanpa rangka: perlu uji beban dan kenyamanan; bukan batas aman yang terverifikasi.'
     });
   if (s.hip === 'padded' && 2 * s.hipL > w + s.waist * 0.75)
     warnings.push({
@@ -6357,7 +6303,7 @@ function fitSvg(d, s) {
     if (d.lifterActive) {
       const x = a ? X + (offset + a.world(0, a.chord, a.endN)[2]) * k : near(C + d.lifterRise);
       svg += stroke([x - d.lifterRun * k, mountY], [x, mountY - d.lifterRise * k], gold, 3);
-      svg += text(344, 42, 'Load lifter ' + lifterText(s, d), gold, 'end');
+      svg += text(344, 42, 'Tali penarik atas ' + lifterText(s, d), gold, 'end');
     }
   }
   if (s.hip !== 'none')
@@ -6506,8 +6452,8 @@ function renderHome() {
   }
   $('homeMetrics').innerHTML =
     metric(labelMain(D), closedValue(D)) +
-    metric('Total dengan saku · estimasi', closedValue(D, true)) +
-    metric('Estimasi berat tas', fmt(D.mass, 0) + ' g') +
+    metric('Total dengan saku · perkiraan', closedValue(D, true)) +
+    metric('Perkiraan berat tas', fmt(D.mass, 0) + ' g') +
     metric('Tinggi badan tas', fmt(D.h) + ' cm');
   $('quickNote').textContent = D.cal.active
     ? 'Volume utama setelah koreksi sampel ' +
@@ -6555,7 +6501,7 @@ const COMPONENTS = [
   ['pockets', 'Saku'],
   ['extra', 'Saku ekstra'],
   ['physics', 'Isi & beban'],
-  ['calibration', 'Kalibrasi'],
+  ['calibration', 'Koreksi ukuran'],
   ['stress', 'Beban jahitan'],
   ['gear', 'Aksesori'],
   ['harness', 'Tali gendong'],
@@ -6564,7 +6510,7 @@ const COMPONENTS = [
 ];
 function renderStudio() {
   if (canvas.parentNode !== $('viewBox')) $('viewBox').prepend(canvas);
-  $('studioSpec').textContent = D.closureValid ? closedValue(D) + ' utama' : 'Collar kurang';
+  $('studioSpec').textContent = D.closureValid ? closedValue(D) + ' utama' : 'Kain mulut kurang';
   $('expertBtn').textContent = state.expert ? 'Mode detail' : 'Mode simpel';
   updateForm(
     $('viewTabs'),
@@ -6634,14 +6580,14 @@ function renderStudio() {
     case 'pockets':
       html =
         select('front', 'Saku depan', [
-          ['mesh', 'Stretch mesh'],
+          ['mesh', 'Stretch jaring'],
           ['solid', 'Kain solid + lipatan'],
           ['none', 'Tanpa saku']
         ]) +
         (state.front !== 'none'
           ? grid(
               nfield('frontH', 'Tinggi saku depan (cm)', 0.5),
-              nfield('frontDepth', 'Estimasi isi menonjol (cm)', 0.5)
+              nfield('frontDepth', 'Perkiraan isi menonjol (cm)', 0.5)
             )
           : '') +
         check('side', 'Saku botol kiri dan kanan') +
@@ -6649,11 +6595,11 @@ function renderStudio() {
           ? grid(
               nfield('sideH', 'Tinggi saku botol (cm)', 0.5),
               nfield('sideExtra', 'Lebar ekstra lipatan (cm)', 0.5),
-              nfield('sideDepth', 'Estimasi isi menonjol (cm)', 0.5)
+              nfield('sideDepth', 'Perkiraan isi menonjol (cm)', 0.5)
             ) + check('bottles', 'Tampilkan botol ilustratif')
           : '') +
         check('bottom', 'Saku elastis di bawah') +
-        (state.bottom ? nfield('bottomDepth', 'Estimasi kedalaman isi saku bawah (cm)', 0.5) : '') +
+        (state.bottom ? nfield('bottomDepth', 'Perkiraan kedalaman isi saku bawah (cm)', 0.5) : '') +
         check('shock', 'Shock cord depan');
       break;
     case 'harness':
@@ -6671,7 +6617,7 @@ function renderStudio() {
         ) +
         select('hip', 'Sabuk pinggang', [
           ['none', 'Tanpa sabuk'],
-          ['web', 'Webbing lepas-pasang'],
+          ['web', 'Tali pita lepas-pasang'],
           ['padded', 'Sayap busa']
         ]) +
         (state.hip === 'padded'
@@ -6697,8 +6643,8 @@ function renderStudio() {
               nfield('arcDiameter', 'Diameter rail (mm; data pemasok)', 0.5),
               nfield('arcClear', 'Jarak bebas minimum rail ke kain (cm)', 0.5),
               nfield('arcRise', 'Batang atas di atas bahu (cm)', 0.5),
-              nfield('arcMeshMargin', 'Jarak tepi mesh (cm)', 0.5),
-              nfield('arcDeflect', 'Asumsi lendutan mesh (cm)', 0.5)
+              nfield('arcMeshMargin', 'Jarak tepi jaring (cm)', 0.5),
+              nfield('arcDeflect', 'Asumsi lendutan jaring (cm)', 0.5)
             ) + arcDetails(D.arc, state)
           : frameControls(state, D)) +
         lifterControls(state, D) +
@@ -6714,7 +6660,7 @@ function renderStudio() {
         ) +
         grid(
           color('color', 'Warna badan'),
-          ...(state.collarMode === 'dual' ? [color('collarColor', 'Warna collar')] : []),
+          ...(state.collarMode === 'dual' ? [color('collarColor', 'Warna kain mulut')] : []),
           color('baseColor', 'Warna alas'),
           color('pocketColor', 'Warna saku'),
           color('strapColor', 'Warna tali')
@@ -6726,7 +6672,7 @@ function renderStudio() {
   $('studioWarnings').innerHTML = warningHTML();
   $('studioMetrics').innerHTML =
     metric('Utama · ' + state.rolls + ' gulungan', previewValue(D)) +
-    metric('Total aktif · estimasi', previewValue(D, true)) +
+    metric('Total aktif · perkiraan', previewValue(D, true)) +
     metric('Tinggi aktif', fmt(D.activeH) + ' cm') +
     metric(
       D.headGap < 0 ? 'Kelebihan tinggi · cek kepala' : 'Ruang kepala · perkiraan',
@@ -6796,7 +6742,7 @@ function widthAdvice(s, d) {
   return (
     '<div class="notice' + (blocked ? ' warn' : '') + '"><strong>Lebar tas</strong><br>Sekarang ' + cm(d.w) + '. Saran untuk bahu ' + cm(s.shoulder) + ': ' + cm(p.w) + '.' +
     preview + pocket +
-    '<br><small>Hanya saran. Setelah dipakai, dimensi tetap bisa diubah bebas, kapasitas bisa dicoba lewat mode target liter (aktifkan Mode eksperimen untuk melewati batas profil), dan Urungkan mengembalikan ukuran lama.</small></div>' +
+    '<br><small>Hanya saran. Setelah dipakai, dimensi tetap bisa diubah bebas, mode target liter menghitung ulang ketiga ukuran secara seimbang, dan Urungkan mengembalikan ukuran lama.</small></div>' +
     '<button type="button" class="btn wide" data-width' + (same ? ' disabled' : '') + '>' +
     (same ? (blocked ? 'Lebar maksimum untuk saku saat ini' : 'Lebar sudah sesuai saran') : 'Gunakan saran lebar tas ' + cm(p.w)) +
     '</button>'
@@ -6823,9 +6769,9 @@ function wearAdvice(s, d) {
     rise = d.activeH - level;
   add(
     d.validAnchor && rise <= 12,
-    'Torso ' + cm(s.torso),
+    'Panjang punggung ' + cm(s.torso),
     !d.validAnchor
-      ? 'Pangkal tali tidak muat pada panel. Sesuaikan tinggi tas dengan torso sebelum membuat pola.'
+      ? 'Pangkal tali tidak muat pada panel. Sesuaikan tinggi tas dengan panjang punggung sebelum membuat pola.'
       : rise < 0
         ? 'Puncak tas ' + cm(-rise) + ' di bawah C7. Tas duduk rendah; pastikan tali tetap membungkus bahu.'
         : 'Puncak tas ' + cm(rise) + ' di atas C7.' + (rise > 12 ? ' Cek benturan dengan kepala atau kurangi tinggi/collar.' : ' Coba mendongak saat tas terisi.')
@@ -6845,7 +6791,7 @@ function wearAdvice(s, d) {
   if (s.hip === 'none')
     add(d.cargo.mass <= 7, 'Pinggang ' + cm(s.waist), d.cargo.mass > 7 ? 'Tanpa sabuk, seluruh ' + fmt(d.cargo.mass, 1) + ' kg isi ditahan bahu. Pertimbangkan sabuk pinggang.' : 'Tanpa sabuk. Masih wajar untuk beban ringan jika nyaman saat diuji.');
   else if (s.hip !== 'padded')
-    add(d.cargo.mass <= 7, 'Pinggang ' + cm(s.waist), 'Siapkan webbing sabuk sekitar ' + cm(web) + ' termasuk sisa setelan.' + (d.cargo.mass > 7 ? ' Untuk isi di atas 7 kg, coba sabuk berbusa.' : ' Sabuk webbing terutama menstabilkan tas.'));
+    add(d.cargo.mass <= 7, 'Pinggang ' + cm(s.waist), 'Siapkan tali pita sabuk sekitar ' + cm(web) + ' termasuk sisa setelan.' + (d.cargo.mass > 7 ? ' Untuk isi di atas 7 kg, coba sabuk berbusa.' : ' Sabuk tali pita terutama menstabilkan tas.'));
   else {
     const gap = s.waist - d.w - 2 * s.hipL;
     add(
@@ -6859,7 +6805,6 @@ function wearAdvice(s, d) {
   return (
     '<h3>Saran saat tas dipakai</h3>' +
     out.map((a) => '<div class="notice ' + (a.ok ? '' : 'warn') + '"><strong>' + (a.ok ? 'Sesuai · ' : 'Perhatikan · ') + esc(a.title) + '</strong><br>' + esc(a.text) + '</div>').join('') +
-    widthAdvice(s, d) +
     splayAdvice(s) +
     '<p class="small">Perkiraan dari ukuran, bukan uji pas. Coba sampel terisi pada pemakai.</p>'
   );
@@ -6882,7 +6827,7 @@ function renderView() {
   advice.hidden = view !== 'fit' && view !== 'avatar';
   advice.innerHTML = advice.hidden ? '' : wearAdvice(state, D);
   $('toggleMouth').hidden = view === 'arc';
-  $('toggleRolls').textContent = state.rolls ? 'Buka collar' : 'Gulung 3 kali';
+  $('toggleRolls').textContent = state.rolls ? 'Buka kain mulut' : 'Gulung 3 kali';
   $('mouthStatus').textContent =
     modeNames[state.collarMode] + ' · ' + (state.rolls ? state.rolls + ' gulungan' : 'Terbuka');
 
@@ -6914,7 +6859,7 @@ function renderView() {
   $('angleLabel').textContent = angle + '°';
   $('viewNote').textContent =
     view === 'arc'
-      ? 'Profil rail, mesh, tiga batang silang dan spacer; skematis, bukan simulasi kekuatan.'
+      ? 'Profil rail, jaring, tiga batang silang dan spacer; skematis, bukan simulasi kekuatan.'
       : view === 'fit'
         ? 'Manekin skematis, bukan uji ergonomi. Ukuran bahu dan dada perlu dicek pada orang nyata.'
         : view === 'explode'
@@ -7094,7 +7039,7 @@ function renderNest() {
     )
     .join('');
   $('nestInfo').innerHTML = r
-    ? `<div class="metrics">${metric('Panjang tata letak', fmt(r.length) + ' cm')}${metric('Beli + cadangan', r.failed.length ? 'Tidak muat' : fmt(r.buy, 2) + ' m')}${metric('Efisiensi kontur', fmt(r.eff) + '%')}${metric('Lebar rol', fmt(r.m.width) + ' cm')}</div>${r.failed.length ? `<div class="notice error">Tidak muat: ${r.failed.join(', ')}. Tambah lebar kain atau aktifkan rotasi jika material memungkinkan. Estimasi belum lengkap.</div>` : ''}`
+    ? `<div class="metrics">${metric('Panjang tata letak', fmt(r.length) + ' cm')}${metric('Beli + cadangan', r.failed.length ? 'Tidak muat' : fmt(r.buy, 2) + ' m')}${metric('Efisiensi kontur', fmt(r.eff) + '%')}${metric('Lebar rol', fmt(r.m.width) + ' cm')}</div>${r.failed.length ? `<div class="notice error">Tidak muat: ${r.failed.join(', ')}. Tambah lebar kain atau aktifkan rotasi jika material memungkinkan. Perkiraan belum lengkap.</div>` : ''}`
     : '';
   $('rollDXF').disabled = !r || !!r.failed.length;
   if (r && !r.failed.length)
@@ -7137,7 +7082,7 @@ function renderMaterials() {
     metric('Berat kain / tas', fmt(D.fabricMass, 0) + ' g') +
     metric('Berat aksesori / tas', fmt(D.hardwareMass, 0) + ' g') +
     metric('Total berat / tas', fmt(D.mass, 0) + ' g') +
-    metric('HPP estimasi / tas', displayCost(c, c.unit));
+    metric('HPP perkiraan / tas', displayCost(c, c.unit));
   updateForm(
     $('materialFields'),
     Object.entries(state.materials)
@@ -7187,7 +7132,7 @@ function renderMaterials() {
     grid(nfield('labor', 'Upah / tas (Rp)', 1000), nfield('overhead', 'Overhead / tas (Rp)', 1000))
   );
   $('costSummary').innerHTML =
-    `<div class="listrow"><strong>Pembelian kain</strong><strong>${displayCost(c, c.fabric)}</strong></div><div class="listrow"><strong>Aksesori</strong><strong>${rup(c.hardware)}</strong></div><div class="listrow"><strong>Total ${state.qty} tas (termasuk upah/overhead)</strong><strong>${displayCost(c, c.total)}</strong></div><div class="notice ${c.missing || c.failed ? 'warn' : ''}">HPP estimasi per tas: <strong>${displayCost(c, c.unit)}</strong>. ${c.missing ? 'Ada harga kosong (0). ' : ''}${c.failed ? 'Ada pola tidak muat di rol. ' : ''}Biaya belum termasuk margin penjualan.</div>`;
+    `<div class="listrow"><strong>Pembelian kain</strong><strong>${displayCost(c, c.fabric)}</strong></div><div class="listrow"><strong>Aksesori</strong><strong>${rup(c.hardware)}</strong></div><div class="listrow"><strong>Total ${state.qty} tas (termasuk upah/overhead)</strong><strong>${displayCost(c, c.total)}</strong></div><div class="notice ${c.missing || c.failed ? 'warn' : ''}">HPP perkiraan per tas: <strong>${displayCost(c, c.unit)}</strong>. ${c.missing ? 'Ada harga kosong (0). ' : ''}${c.failed ? 'Ada pola tidak muat di rol. ' : ''}Biaya belum termasuk margin penjualan.</div>`;
 }
 const STEPS = [
   [
@@ -7198,7 +7143,7 @@ const STEPS = [
   [
     'check',
     'Periksa pola dan sambungan',
-    'Pastikan tidak ada anchor di luar panel atau komponen yang gagal masuk rol. Cetak kotak kalibrasi dan ukur 50 mm.'
+    'Pastikan tidak ada anchor di luar panel atau komponen yang gagal masuk rol. Cetak kotak koreksi ukuran dan ukur 50 mm.'
   ],
   [
     'sample',
@@ -7218,7 +7163,7 @@ const STEPS = [
   [
     'harness',
     'Buat tali bahu & sabuk',
-    'Pasang webbing, jahit pasangan kain luar/dalam, masukkan busa; uji ukuran dan pengencang.'
+    'Pasang tali pita, jahit pasangan kain luar/dalam, masukkan busa; uji ukuran dan pengencang.'
   ],
   [
     'reinforce',
@@ -7237,8 +7182,8 @@ const STEPS = [
   ],
   [
     'collar',
-    'Pasang collar roll-top',
-    'Tutup sisi pendek collar, cocokkan empat tanda sudut ke badan, kelim mulut serta pasang pengaku dan buckle.'
+    'Pasang kain mulut gulung',
+    'Tutup sisi pendek kain mulut, cocokkan empat tanda sudut ke badan, kelim mulut serta pasang pengaku dan gesper.'
   ],
   [
     'finish',
@@ -7251,25 +7196,25 @@ function productionSteps() {
   const step = (id) => steps.find((a) => a[0] === id);
   if (state.collarMode === 'integrated') {
     step('cut')[2] +=
-      ' Collar sudah menjadi bagian P01, P02 dan kedua P03. Tanda batas badan tidak dipotong.';
+      ' Kain mulut sudah menjadi bagian P01, P02 dan kedua P03. Tanda batas badan tidak dipotong.';
     step('body')[2] =
-      'Satukan keempat panel dari alas hingga mulut. Sejajarkan semua tanda batas badan dan teruskan jahitan vertikal di bagian collar.';
-    step('collar')[1] = 'Kelim mulut collar menyatu';
+      'Satukan keempat panel dari alas hingga mulut. Sejajarkan semua tanda batas badan dan teruskan jahitan vertikal di bagian kain mulut.';
+    step('collar')[1] = 'Kelim mulut kain mulut menyatu';
     step('collar')[2] =
       'Lipat kelim ' +
       cm(state.rollHem) +
-      ' di bagian paling atas. Pasang pengaku dan buckle. Uji tiga gulungan tanpa membuat jahitan horizontal pada batas badan.';
+      ' di bagian paling atas. Pasang pengaku dan gesper. Uji tiga gulungan tanpa membuat jahitan horizontal pada batas badan.';
   } else {
     step('cut')[2] +=
       ' Potong P05 dari ' +
-      (state.collarMode === 'dual' ? 'kain collar tersendiri.' : 'kain yang sama dengan badan.');
-    step('collar')[1] = 'Pasang collar terpisah P05';
+      (state.collarMode === 'dual' ? 'kain mulut tersendiri.' : 'kain yang sama dengan badan.');
+    step('collar')[1] = 'Pasang kain mulut terpisah P05';
     step('collar')[2] =
       'Sambung sisi pendek P05 menjadi tabung. Sejajarkan sudut dengan badan. Jahit keliling ' +
       cm(D.mouth) +
       ', buat kelim mulut ' +
       cm(state.rollHem) +
-      ' dan pasang pengaku serta buckle.';
+      ' dan pasang pengaku serta gesper.';
   }
   if (isPleated(state)) {
     const targets = D.checks
@@ -7282,7 +7227,7 @@ function productionSteps() {
       [
         'pleat',
         'Uji wajib saku berlipat',
-        'Buat sampel lipatan. Ukur panjang tepi setelah gathering dan cocokkan pada panel. ' +
+        'Buat sampel lipatan. Ukur panjang tepi setelah dikerut dan cocokkan pada panel. ' +
           targets +
           '. Uji kapasitas dengan isi nyata.'
       ]
@@ -7319,7 +7264,7 @@ function baseSteps() {
       ? [
           'reinforce',
           'Pasang penguat dudukan rangka',
-          'Siapkan patch A02 dan lapisan A03 di enam titik dudukan panel belakang. Siapkan adaptor harness terpisah (A04–A07 jika aktif). Jangan pasang harness langsung ke mesh atau badan.'
+          'Siapkan patch A02 dan lapisan A03 di enam titik dudukan panel belakang. Siapkan adaptor harness terpisah (A04–A07 jika aktif). Jangan pasang harness langsung ke jaring atau badan.'
         ]
       : x
   );
@@ -7337,13 +7282,13 @@ function baseSteps() {
     0,
     [
       'arcAssemble',
-      'Rakit rangka & panel mesh',
-      'Pasang rail, batang pinggul, bahu dan atas, dudukan ke badan, adaptor sabuk dan tali bahu. Pasang mesh A01 dengan pita tepi dan pengencang; cek simetri dan ruang udara.'
+      'Rakit rangka & panel jaring',
+      'Pasang rail, batang pinggul, bahu dan atas, dudukan ke badan, adaptor sabuk dan tali bahu. Pasang jaring A01 dengan pita tepi dan pengencang; cek simetri dan ruang udara.'
     ],
     [
       'arcTest',
       'Uji struktur Arc tanpa pemakai',
-      'Uji komponen dan sambungan di meja, tambah beban secara bertahap sesuai rekomendasi pemasok; inspeksi rail, konektor, slip, jahitan, mesh dan sabuk. Hentikan jika berubah bentuk, bergeser, atau rusak; jangan pakai sebelum tervalidasi.'
+      'Uji komponen dan sambungan di meja, tambah beban secara bertahap sesuai rekomendasi pemasok; inspeksi rail, konektor, slip, jahitan, jaring dan sabuk. Hentikan jika berubah bentuk, bergeser, atau rusak; jangan pakai sebelum tervalidasi.'
     ]
   );
   return a;
@@ -7392,12 +7337,12 @@ function summaryHTML() {
     ],
     ['Profil samping P03', taperText(D.taper)],
     ['Tinggi aktual / batas minimum panel', cm(D.h) + ' / ' + cm(D.limits.minH)],
-    ['Tinggi collar / kampuh dasar', `${fmt(state.collar)} / ${fmt(state.sa)} cm`],
-    ['Kain per gulungan / sisa collar', cm(state.rollPitch) + ' / ' + cm(D.collarUseful)],
-    ['Konstruksi bodi dan collar', modeNames[state.collarMode]],
+    ['Tinggi kain mulut / kampuh dasar', `${fmt(state.collar)} / ${fmt(state.sa)} cm`],
+    ['Kain per gulungan / sisa kain mulut', cm(state.rollPitch) + ' / ' + cm(D.collarUseful)],
+    ['Konstruksi bodi dan kain mulut', modeNames[state.collarMode]],
     ['Kain bodi', state.materials.body.name + ' · ' + fmt(state.materials.body.gsm) + ' g/m²'],
     [
-      'Kain collar',
+      'Kain mulut',
       state.materials[collarMaterial(state)].name +
         ' · ' +
         fmt(state.materials[collarMaterial(state)].gsm) +
@@ -7406,7 +7351,7 @@ function summaryHTML() {
     ['Keliling mulut / kelim', cm(D.mouth) + ' / ' + cm(state.rollHem)],
     ['Bentuk panel samping', shapeNames[D.shape] + (D.shape === 'asymmetric' ? ' · Punggung lurus' : '')],
     [
-      'Potongan collar',
+      'Potongan kain mulut',
       state.collarMode === 'integrated'
         ? 'Menyatu pada P01, P02 dan kedua P03'
         : 'P05 · ' + fmt(D.mouth + 2 * state.sa, 2) + ' × ' + cm(state.collar + state.rollHem + state.sa)
@@ -7448,7 +7393,7 @@ function summaryHTML() {
     ...fittingRows(state, D),
     ...(D.lifterActive ? [['Kenaikan / jarak horizontal', cm(D.lifterRise) + ' / ' + cm(D.lifterRun)]] : []),
     ['Profil pengguna', cm(state.height) + ' · ' + fmt(state.weight) + ' kg'],
-    ['Momen isi · estimasi statis', fmt(D.loadMoment, 2) + ' N·m'],
+    ['Momen isi · perkiraan statis', fmt(D.loadMoment, 2) + ' N·m'],
     ['Tinggi pusat massa isi dari alas', cm(D.cargo.y)],
     ['Lebar bahu / jarak pusat pangkal', fmt(state.shoulder) + ' / ' + fmt(state.splay) + ' cm'],
     [
@@ -7463,11 +7408,11 @@ function summaryHTML() {
             `${fmt(D.arc.railLen, 2)} / ${fmt(D.arc.chord, 2)} / ${fmt(D.arc.span)} cm`
           ],
           ['Gap nominal / setelah lendutan asumsi', `${fmt(D.arc.gap)} / ${fmt(D.arc.gapLoaded)} cm`],
-          ['Mesh ventilasi jadi', `${fmt(D.arc.meshW)} × ${fmt(D.arc.meshH)} cm`]
+          ['Jaring ventilasi jadi', `${fmt(D.arc.meshW)} × ${fmt(D.arc.meshH)} cm`]
         ]
       : []),
-    ['Berat tas estimasi', fmt(D.mass, 0) + ' g'],
-    ['HPP estimasi (harga perlu diisi)', displayCost(c, c.unit)]
+    ['Berat tas perkiraan', fmt(D.mass, 0) + ' g'],
+    ['HPP perkiraan (harga perlu diisi)', displayCost(c, c.unit)]
   ]
     .map(
       ([k, v]) => `<div class="listrow"><div><small>${esc(k)}</small><strong>${esc(v)}</strong></div></div>`
@@ -7480,7 +7425,7 @@ function render() {
     const family = { none: 'Daypack', stay: 'Stay', tube: 'Tubular', arc: 'Arc', pad: 'Sit-pad' }[
       state.frame
     ];
-    state.name = family + ' ' + (D.closureValid ? liters(D.closedMain) : '· cek collar');
+    state.name = family + ' ' + (D.closureValid ? liters(D.closedMain) : '· cek kain mulut');
     $('projectStatus').textContent =
       state.name + ' · ' + (saveTimer ? 'perubahan' : storageOK ? 'tersimpan lokal' : 'belum tersimpan');
   }
@@ -7825,7 +7770,7 @@ function previewSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1020" viewBox="0 0 360 340"><rect width="360" height="340" fill="#f5f8f5"/>${scene(D, state, angle, view === 'explode')}</svg>`;
 }
 function aiPrompt() {
-  return `Photorealistic studio product photography, generic original ultralight roll-top hiking backpack (not a branded copy), ${fmt(D.nomMain)} L main nominal, body width ${fmt(D.w)} cm, height ${fmt(D.h)} cm, top depth ${fmt(D.dt)} cm, base depth ${fmt(D.db)} cm, ${D.flatBack ? 'flat back and tapered front' : 'symmetrically tapered side profile'}, collar ${fmt(state.collar)} cm, ${state.rolls} rolls, body ${state.color}, ${state.collarMode === 'integrated' ? 'continuous roll-top extension, no horizontal seam' : 'separately sewn roll-top collar with visible horizontal seam'} in ${neckColor(state)}, base ${state.baseColor}, pocket ${state.pocketColor}, ${state.front} front pocket, side bottle pockets ${state.side ? 'present' : 'absent'}, bottom pocket ${state.bottom ? 'present' : 'absent'}, shock cord ${state.shock ? 'present' : 'absent'}, ${state.strap} strap geometry ${state.strapW} cm wide, hip belt ${state.hip}, frame ${state.frame}${D.arc ? `, external curved rails, three crossbars, suspended mesh panel, nominal air gap ${fmt(D.arc.gap)} cm, padded belt connected to lower crossbar` : ``}, ${state.graphic ? 'small original cat graphic above front pocket, ' : ''}neutral background, no text or logo. Visual concept only, not a technical pattern.`;
+  return `Photorealistic studio product photography, generic original ultralight mulut gulung hiking backpack (not a branded copy), ${fmt(D.nomMain)} L main nominal, body width ${fmt(D.w)} cm, height ${fmt(D.h)} cm, top depth ${fmt(D.dt)} cm, base depth ${fmt(D.db)} cm, ${D.flatBack ? 'flat back and tapered front' : 'symmetrically tapered side profile'}, kain mulut ${fmt(state.collar)} cm, ${state.rolls} rolls, body ${state.color}, ${state.collarMode === 'integrated' ? 'continuous mulut gulung extension, no horizontal seam' : 'separately sewn mulut gulung kain mulut with visible horizontal seam'} in ${neckColor(state)}, base ${state.baseColor}, pocket ${state.pocketColor}, ${state.front} front pocket, side bottle pockets ${state.side ? 'present' : 'absent'}, bottom pocket ${state.bottom ? 'present' : 'absent'}, shock cord ${state.shock ? 'present' : 'absent'}, ${state.strap} strap geometry ${state.strapW} cm wide, hip belt ${state.hip}, frame ${state.frame}${D.arc ? `, external curved rails, three crossbars, suspended jaring panel, nominal air gap ${fmt(D.arc.gap)} cm, padded belt connected to lower crossbar` : ``}, ${state.graphic ? 'small original cat graphic above front pocket, ' : ''}neutral background, no text or logo. Visual concept only, not a technical pattern.`;
 }
 async function copyPrompt() {
   try {
@@ -8143,7 +8088,7 @@ document.addEventListener('input', (e) => {
     renderView();
     $('studioMetrics').innerHTML =
       metric('Utama · ' + state.rolls + ' gulungan', previewValue(D)) +
-      metric('Total aktif · estimasi', previewValue(D, true)) +
+      metric('Total aktif · perkiraan', previewValue(D, true)) +
       metric('Tinggi aktif', fmt(D.activeH) + ' cm') +
       metric(
         D.headGap < 0 ? 'Kelebihan tinggi · cek kepala' : 'Ruang kepala · perkiraan',
@@ -9250,7 +9195,7 @@ function orbitView() {
     paint3();
     $('viewNote').textContent =
       view === 'avatar'
-        ? 'Avatar mengikuti tinggi, torso, bahu, dada dan pinggang. Putar untuk memeriksa tali, sabuk, serta ruang kepala. Bentuk tubuh dan kontak kain adalah perkiraan.'
+        ? 'Avatar mengikuti tinggi, panjang punggung, bahu, dada dan pinggang. Putar untuk memeriksa tali, sabuk, serta ruang kepala. Bentuk tubuh dan kontak kain adalah perkiraan.'
         : inside
           ? 'Jingga menunjukkan pusat massa isi. Titik biru mewakili barang dalam batas tas.'
           : 'Seret untuk memutar dan memiringkan. Ketuk bagian tas untuk mengeditnya. Bentuk kain merupakan pendekatan visual. Buka Isi & beban untuk mengatur kepenuhan.';
@@ -9331,9 +9276,9 @@ const library = [
   ['Cordura 500D', 240],
   ['Ripstop poliester', 95],
   ['Nylon 420D', 220],
-  ['Mesh elastis ringan', 125],
-  ['Mesh elastis tebal', 200],
-  ['Spacer mesh', 310]
+  ['Jaring elastis ringan', 125],
+  ['Jaring elastis tebal', 200],
+  ['Spacer jaring', 310]
 ];
 let zone = 'body',
   choice = 0;
@@ -9420,7 +9365,7 @@ function weightLab() {
       ' · ' +
       (delta > 0 ? '+' : '') +
       fmt(delta, 1) +
-      ' g. Estimasi baru ' +
+      ' g. Perkiraan baru ' +
       fmt(D.mass + delta, 1) +
       ' g / tas.';
   }
@@ -9626,7 +9571,7 @@ function fitReport() {
     margin < 0 ? 'Kurangi jarak pangkal atau tambah lebar badan.' : 'Diukur terhadap lebar panel belakang.'
   );
   const spare = D.h - level;
-  row(spare < 0 ? 'Kekurangan tinggi ke C7' : 'Panel di atas C7', Math.abs(spare), 'Tidak termasuk collar.');
+  row(spare < 0 ? 'Kekurangan tinggi ke C7' : 'Panel di atas C7', Math.abs(spare), 'Tidak termasuk kain mulut.');
   const rise = D.activeH - level;
   row(rise < 0 ? 'Puncak di bawah C7' : 'Puncak di atas C7', Math.abs(rise), 'Periksa ruang saat mendongak.');
   row(
@@ -9636,7 +9581,7 @@ function fitReport() {
   );
   if (D.lifterActive)
     row(
-      'Kenaikan load lifter',
+      'Kenaikan tali penarik atas',
       D.lifterRise,
       'Sudut ' + lifterText(s, D) + ' dengan jarak horizontal ' + cm(D.lifterRun) + '.'
     );
@@ -9649,10 +9594,10 @@ function fitReport() {
     row(
       'Celah setelah lendutan',
       a.gapLoaded,
-      a.gapLoaded <= 0 ? 'Periksa ulang lendutan dan lengkung.' : 'Berdasarkan asumsi lendutan mesh.'
+      a.gapLoaded <= 0 ? 'Periksa ulang lendutan dan lengkung.' : 'Berdasarkan asumsi lendutan jaring.'
     );
   }
-  let minH = Math.min(80, D.suggestedHeight);
+  let minH = Math.min(NUM.h[1], D.suggestedHeight);
   let trial = solve({ ...s, mode: 'manual', w: D.w, dt: D.dt, db: D.db, h: minH });
   el.innerHTML =
     '<div class="tabs"><button class="btn" data-fitview="back" aria-pressed="' +
